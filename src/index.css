@@ -290,3 +290,7 @@ button{touch-action:manipulation}
 
 /* TAYU monochrome wordmark */
 .tayu-wordmark{display:block;width:126px;height:54px;object-fit:contain;flex-shrink:0}.auth-wordmark{width:150px;height:62px}.about-mark{width:180px;height:82px;margin:22px 0 16px;border:0;background:transparent;border-radius:0;display:flex;align-items:center;justify-content:flex-start}.about-wordmark{width:170px;height:80px;object-fit:contain}
+
+
+/* Keep the transparent TAYU wordmark visible in both themes */
+.light .tayu-wordmark,.light .auth-wordmark,.light .about-wordmark{filter:invert(1)}
