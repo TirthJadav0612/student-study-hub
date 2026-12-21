@@ -1,5 +1,7 @@
 declare const process: { env: Record<string, string | undefined> };
 
+import { getVercelOidcToken } from '@vercel/oidc';
+
 type Flashcard = { front: string; back: string; topic?: string; page?: number };
 type VercelRequest = { method?: string; headers: Record<string, string | string[] | undefined>; body?: any };
 type VercelResponse = { status: (code: number) => VercelResponse; json: (body: unknown) => void };
@@ -10,10 +12,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     const authHeader = req.headers.authorization;
     const accessToken = typeof authHeader === 'string' ? authHeader.replace(/^Bearer\s+/i, '') : '';
-    const gatewayTokenHeader = req.headers['x-vercel-oidc-token'];
-    const gatewayToken = Array.isArray(gatewayTokenHeader) ? gatewayTokenHeader[0] : gatewayTokenHeader;
     if (!accessToken) return res.status(401).json({ error: 'Please sign in again, then retry.' });
-    if (!gatewayToken) return res.status(503).json({ error: 'AI generation is not enabled for this deployment yet. Please contact the Studyspace owner.' });
+    let gatewayToken = '';
+    try {
+      gatewayToken = await getVercelOidcToken();
+    } catch (oidcError) {
+      console.error('Could not obtain Vercel OIDC token:', oidcError);
+    }
+    if (!gatewayToken) return res.status(503).json({ error: 'Vercel AI authentication is unavailable. Please retry after the deployment finishes.' });
 
     const supabaseUrl = process.env.VITE_SUPABASE_URL;
     const supabaseKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
