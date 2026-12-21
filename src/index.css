@@ -263,3 +263,27 @@ button{touch-action:manipulation}
 
 .android-download-link{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:12px 14px;border:1px solid #d5ae5a55;border-radius:10px;background:linear-gradient(120deg,#d5ae5a16,#ffffff06);color:#e5c77f;text-decoration:none;font-size:11px;font-weight:700;transition:background .2s,border-color .2s}
 .android-download-link:hover{background:#d5ae5a22;border-color:#d5ae5a99}
+
+
+/* About page */
+.about-page{display:grid;gap:15px}
+.about-hero{padding:30px;position:relative;overflow:hidden}
+.about-mark{width:54px;height:54px;margin:22px 0 16px;border-radius:17px;display:grid;place-items:center;color:#e5c77f;background:linear-gradient(145deg,#d5ae5a28,#d5ae5a0b);border:1px solid #d5ae5a55}
+.about-hero h2{max-width:680px;font:650 clamp(25px,4vw,36px) 'Outfit',sans-serif;line-height:1.15;letter-spacing:-.8px;margin:0 0 12px;color:var(--text)}
+.about-hero>p,.about-grid p,.about-contact>p{max-width:760px;color:var(--muted);font-size:12px;line-height:1.85}
+.about-signature{display:inline-block;margin-top:9px;color:#e5c77f;font:600 13px 'Playfair Display',serif;letter-spacing:.2px}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.about-grid article h3,.about-contact h3{font:650 20px 'Outfit',sans-serif;margin:10px 0 4px}
+.about-role{color:#e5c77f!important;margin-top:0}
+.about-values{display:grid;gap:18px}
+.about-value-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.about-value-list>div{display:flex;align-items:flex-start;gap:12px}
+.about-value-list>div>svg{width:19px;height:19px;flex-shrink:0;color:#e5c77f;margin-top:2px}
+.about-value-list span{display:grid;gap:5px}
+.about-value-list b{font-size:12px;color:var(--text)}
+.about-value-list small{font-size:10px;line-height:1.5;color:var(--muted)}
+.about-contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}
+.about-contact-actions a{display:inline-flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid #d5ae5a55;border-radius:10px;background:#d5ae5a12;color:#e5c77f;text-decoration:none;font-size:12px;font-weight:600}
+.about-contact-actions a:hover{background:#d5ae5a22;border-color:#d5ae5a99}
+.about-copyright{text-align:center;color:var(--muted);font-size:10px;padding:4px 0 10px}
+@media(max-width:740px){.about-hero{padding:21px}.about-grid,.about-value-list{grid-template-columns:minmax(0,1fr)}.about-grid article{padding:17px}.about-hero h2{font-size:27px}.about-contact-actions{display:grid;grid-template-columns:minmax(0,1fr)}.about-contact-actions a{justify-content:center;min-height:44px}}
