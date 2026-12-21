@@ -32,11 +32,11 @@ export default function QuestionBank({subjects}:{subjects:Subject[]}){
   }catch(e){setMessage(e instanceof Error?e.message:'Could not generate questions. Please retry.')}finally{setGenerating(false)}
  }
  const visible=items.filter(x=>!filter||x.subject_id===filter);
- return <div className="panel glass page-panel"><small className="overline">PRACTICE WITH PURPOSE</small><h2>Your question bank</h2><p className="muted">Create your own questions, practise recall and check your answers. Your questions are saved to your account.</p>
+ return <div className="panel glass page-panel"><style>{`.question-bank-fields label, .question-bank-fields select, .question-bank-fields textarea {display:block; width:100%; box-sizing:border-box;} .question-bank-fields select, .question-bank-fields textarea {margin-top:6px; padding:10px 12px; border-radius:8px; border:1px solid #64748b; background:#18223a; color:#f1f5f9; font:inherit;} .question-bank-fields {max-width:650px;}`}</style><small className="overline">PRACTICE WITH PURPOSE</small><h2>Your question bank</h2><p className="muted">Create your own questions, practise recall and check your answers. Your questions are saved to your account.</p>
  {message&&<p role="status">{message}</p>}
  <h3>Generate from PDF study notes</h3>
  <p className="muted">Select a PDF previously processed in PDF Study Lab. Questions are generated from its saved AI notes, not the original PDF. Long notes are sampled across sections.</p>
- <div style={{display:'grid',gap:10}}>
+ <div className="question-bank-fields" style={{display:'grid',gap:10}}>
  <label>Study material<select value={materialId} onChange={e=>setMaterialId(e.target.value)}><option value="">Select saved PDF notes</option>{materials.map(m=><option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
  <label>Subject<select value={subject} onChange={e=>setSubject(e.target.value)}><option value="">General</option>{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
  <label>Question type<select value={kind} onChange={e=>setKind(e.target.value)}><option value="short">Short answer</option><option value="mcq">Multiple choice</option></select></label>
@@ -44,7 +44,7 @@ export default function QuestionBank({subjects}:{subjects:Subject[]}){
  <button className="primary" disabled={!materialId||generating||busy} onClick={generate}>{generating?'Generating…':'Generate and save questions'}</button>
  </div><hr/>
  <h3>{editing?'Edit question':'Add a question manually (optional)'}</h3>
- <div style={{display:'grid',gap:10}}>
+ <div className="question-bank-fields" style={{display:'grid',gap:10}}>
  <label>Subject<select value={subject} onChange={e=>setSubject(e.target.value)}><option value="">General</option>{subjects.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
  <label>Question<textarea value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Write your question" rows={3}/></label>
  <label>Correct answer<textarea value={answer} onChange={e=>setAnswer(e.target.value)} placeholder="Write the answer or explanation" rows={3}/></label>
