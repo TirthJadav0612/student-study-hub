@@ -287,3 +287,6 @@ button{touch-action:manipulation}
 .about-contact-actions a:hover{background:#d5ae5a22;border-color:#d5ae5a99}
 .about-copyright{text-align:center;color:var(--muted);font-size:10px;padding:4px 0 10px}
 @media(max-width:740px){.about-hero{padding:21px}.about-grid,.about-value-list{grid-template-columns:minmax(0,1fr)}.about-grid article{padding:17px}.about-hero h2{font-size:27px}.about-contact-actions{display:grid;grid-template-columns:minmax(0,1fr)}.about-contact-actions a{justify-content:center;min-height:44px}}
+
+/* TAYU monochrome wordmark */
+.tayu-wordmark{display:block;width:126px;height:54px;object-fit:contain;flex-shrink:0}.auth-wordmark{width:150px;height:62px}.about-mark{width:180px;height:82px;margin:22px 0 16px;border:0;background:transparent;border-radius:0;display:flex;align-items:center;justify-content:flex-start}.about-wordmark{width:170px;height:80px;object-fit:contain}
