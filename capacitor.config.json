@@ -1,6 +1,6 @@
 {
   "appId": "com.studyspace.student",
-  "appName": "Studyspace",
+  "appName": "TAYU",
   "webDir": "dist",
   "server": {
     "url": "https://studyspace-studybase2.vercel.app",
