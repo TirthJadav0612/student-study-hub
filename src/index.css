@@ -260,3 +260,6 @@ button{touch-action:manipulation}
 @media(hover:none){
   .stat:hover,.panel:hover,.primary:hover,.nav:hover{transform:none}
 }
+
+.android-download-link{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:12px 14px;border:1px solid #d5ae5a55;border-radius:10px;background:linear-gradient(120deg,#d5ae5a16,#ffffff06);color:#e5c77f;text-decoration:none;font-size:11px;font-weight:700;transition:background .2s,border-color .2s}
+.android-download-link:hover{background:#d5ae5a22;border-color:#d5ae5a99}
