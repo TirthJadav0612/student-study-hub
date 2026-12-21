@@ -1,3 +1,5 @@
+declare const process: { env: Record<string, string | undefined> };
+
 type Flashcard = { front: string; back: string; topic?: string; page?: number };
 type VercelRequest = { method?: string; headers: Record<string, string | string[] | undefined>; body?: any };
 type VercelResponse = { status: (code: number) => VercelResponse; json: (body: unknown) => void };
