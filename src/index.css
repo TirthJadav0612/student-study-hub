@@ -77,3 +77,6 @@
 .planner-textarea{height:74px;padding:10px;resize:vertical}
 @media(max-width:740px){.planner-summary{align-items:flex-start}.planner-summary .primary{white-space:nowrap}.planner-stats{grid-template-columns:repeat(2,1fr)}.planner-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.planner-summary{flex-direction:column}.planner-summary .primary{width:100%;justify-content:center}}
+
+.planner-controls{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.planner-controls .soft{font-size:9px;padding:8px 10px}
+@media(max-width:740px){.planner-controls{justify-content:flex-start}.planner-summary{flex-wrap:wrap}}
