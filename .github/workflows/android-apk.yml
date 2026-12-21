@@ -49,6 +49,12 @@ jobs:
           node -e "require('sharp')('public/tayu-icon.svg').resize(1024,1024).png().toFile('assets/icon-only.png')"
           npx capacitor-assets generate --android
 
+      - name: Use TAYU PNG launcher icons on all Android versions
+        run: |
+          find android/app/src/main/res -path '*/mipmap-anydpi*/ic_launcher*.xml' -delete
+          test -f android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          test -f android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+
       - name: Sync TAYU with Android
         run: npx cap sync android
 
