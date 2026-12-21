@@ -7,7 +7,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   try {
     const authHeader = req.headers.authorization;
-    const accessToken = typeof authHeader === 'string' ? authHeader.replace(/^Bearer\\s+/i, '') : '';
+    const accessToken = typeof authHeader === 'string' ? authHeader.replace(/^Bearer\s+/i, '') : '';
     const gatewayTokenHeader = req.headers['x-vercel-oidc-token'];
     const gatewayToken = Array.isArray(gatewayTokenHeader) ? gatewayTokenHeader[0] : gatewayTokenHeader;
     if (!accessToken) return res.status(401).json({ error: 'Please sign in again, then retry.' });
@@ -29,10 +29,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .slice(0, 60)
       .map((p: any, i: number) => {
         const text = typeof p?.text === 'string' ? p.text.trim() : '';
-        return text ? '[PDF PAGE ' + (Number(p?.page) || i + 1) + ']\\n' + text : '';
+        return text ? '[PDF PAGE ' + (Number(p?.page) || i + 1) + ']\n' + text : '';
       })
       .filter(Boolean)
-      .join('\\n\\n');
+      .join('\n\n');
     if (pageText.length < 300) return res.status(400).json({ error: 'There is not enough readable chapter text. This may be a scanned PDF.' });
     if (pageText.length > 85000) return res.status(413).json({ error: 'This chapter is very large. Please upload the chapter PDF separately or split it into two parts.' });
 
@@ -91,7 +91,7 @@ ${pageText}`;
     const result = await aiResponse.json();
     const raw = result?.choices?.[0]?.message?.content;
     if (typeof raw !== 'string') return res.status(502).json({ error: 'The AI returned an empty response. Please retry.' });
-    const parsed = JSON.parse(raw.replace(/^```(?:json)?\\s*/i, '').replace(/\\s*```$/, ''));
+    const parsed = JSON.parse(raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, ''));
     const cards: Flashcard[] = Array.isArray(parsed.cards)
       ? parsed.cards
           .filter((c: any) => typeof c?.front === 'string' && typeof c?.back === 'string')
