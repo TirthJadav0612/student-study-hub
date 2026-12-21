@@ -26,3 +26,15 @@
 .signout-fab{position:fixed;right:18px;top:18px;z-index:15;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 12px;border-radius:9px;font-size:10px;cursor:pointer}
 @media(max-width:500px){.auth-card{padding:27px 22px}.auth-card h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.orb-a,.orb-b,.auth-orb{animation:none}}
+
+.progress-wrap{margin:18px 0;padding:15px;border:1px solid var(--line);background:var(--soft);border-radius:12px}
+.progress-label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;margin-bottom:10px}
+.progress-label b{font-weight:600;color:var(--text)}
+.progress-label span{color:#aa9cff;font-weight:700}
+.progress-wrap>.track{height:7px;margin:0 0 9px;background:var(--soft)}
+.progress-wrap>.track i{background:linear-gradient(90deg,#a594ff,#70cbb4);transition:width .25s ease}
+.notes-output{display:block;margin-top:18px}
+.notes-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.notes-head h3{margin:0}
+.notes-output pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 11px/1.8 'DM Sans',sans-serif;color:var(--text);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;max-height:70vh;overflow:auto}
+.dropzone:disabled{opacity:.65;cursor:wait}
