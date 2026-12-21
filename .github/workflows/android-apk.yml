@@ -1,4 +1,4 @@
-name: Build Studyspace Android APK
+name: Build TAYU Android APK
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
     name: Build Android APK
     runs-on: ubuntu-latest
     steps:
-      - name: Check out Studyspace
+      - name: Check out TAYU
         uses: actions/checkout@v4
 
       - name: Set up Node.js
@@ -36,13 +36,20 @@ jobs:
       - name: Install project dependencies
         run: npm install
 
-      - name: Build Studyspace web bundle
+      - name: Build TAYU web bundle
         run: npm run build
 
       - name: Generate Android project
         run: npx cap add android
 
-      - name: Sync Studyspace with Android
+      - name: Generate TAYU launcher icon
+        run: |
+          npm install --no-save sharp @capacitor/assets
+          mkdir -p assets
+          node -e "require('sharp')('public/tayu-icon.svg').resize(1024,1024).png().toFile('assets/icon-only.png')"
+          npx capacitor-assets generate --android
+
+      - name: Sync TAYU with Android
         run: npx cap sync android
 
       - name: Prepare permanent Android signing key
@@ -81,7 +88,7 @@ jobs:
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: Studyspace-Signed-Android-APK
+          name: TAYU-Signed-Android-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
@@ -91,12 +98,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
-          name: Studyspace Android v1.0.0
+          name: TAYU Android v1.0.0
           target_commitish: ${{ github.sha }}
           body: |
-            First public release of the Studyspace Android app.
+            First public release of the TAYU Android app.
 
-            Download Studyspace.apk and install it on your Android device. The app requires an internet connection and uses your existing Studyspace account.
+            Download TAYU.apk and install it on your Android device. The app requires an internet connection and uses your existing TAYU account.
           files: android/app/build/outputs/apk/release/app-release.apk
           overwrite_files: true
           make_latest: true
