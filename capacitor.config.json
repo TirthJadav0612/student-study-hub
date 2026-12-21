@@ -1,0 +1,10 @@
+{
+  "appId": "com.studyspace.student",
+  "appName": "Studyspace",
+  "webDir": "dist",
+  "server": {
+    "url": "https://studyspace-studybase2.vercel.app",
+    "cleartext": false,
+    "androidScheme": "https"
+  }
+}
