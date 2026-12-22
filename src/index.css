@@ -318,3 +318,29 @@ button{touch-action:manipulation}
 .gym-page.female-theme .primary{background:linear-gradient(115deg,#d77eaa,#986acb);box-shadow:0 6px 20px #d77eaa33}
 .gym-page.male-theme .primary{background:linear-gradient(115deg,#d6a64f,#3e8eb7);box-shadow:0 6px 20px #3e8eb733}
 @media(max-width:600px){.gym-page .gym-hero{padding:15px}.gym-profile-picker{gap:7px}}
+
+/* Strongly scoped gym themes: override both dark and light glass surfaces */
+.gym-page.male-theme,.light .gym-page.male-theme{
+ background-color:#101d2b!important;
+ background-image:radial-gradient(ellipse at 88% 4%,#1676a955 0,transparent 38%),radial-gradient(ellipse at 4% 90%,#b9852a30 0,transparent 42%),linear-gradient(135deg,#101d2b 0%,#1b3042 52%,#111b29 100%)!important;
+ border:1px solid #4388a8!important;color:#f5f8fc!important
+}
+.gym-page.female-theme,.light .gym-page.female-theme{
+ background-color:#24182c!important;
+ background-image:radial-gradient(ellipse at 88% 4%,#d35f9b66 0,transparent 38%),radial-gradient(ellipse at 5% 92%,#9366c844 0,transparent 44%),linear-gradient(135deg,#24182c 0%,#42283f 52%,#1d1b30 100%)!important;
+ border:1px solid #bd709f!important;color:#fff5fb!important
+}
+.gym-page.male-theme .revision-stats>div{background:#163047!important;border:1px solid #4c8cac88!important;color:#f5f8fc!important;border-radius:12px;padding:12px}
+.gym-page.female-theme .revision-stats>div{background:#432b43!important;border:1px solid #c77eaa88!important;color:#fff5fb!important;border-radius:12px;padding:12px}
+.gym-page.male-theme .gym-hero{background:linear-gradient(120deg,#21425a,#142638)!important;border-color:#5595b5!important}
+.gym-page.female-theme .gym-hero{background:linear-gradient(120deg,#57344f,#30243e)!important;border-color:#d58ab5!important}
+.gym-page.male-theme .primary{background:linear-gradient(110deg,#d6a64f,#398eb9)!important;color:#101820!important}
+.gym-page.female-theme .primary{background:linear-gradient(110deg,#e28ab6,#9b70d0)!important;color:#211522!important}
+.gym-page.male-theme .gym-profile-picker button.chosen{background:#d6a64f!important;color:#111!important}
+.gym-page.female-theme .gym-profile-picker button.chosen{background:#e28ab6!important;color:#211522!important}
+.gym-page.male-theme input,.gym-page.male-theme select{background:#0c1a27!important;border-color:#5595b5!important;color:#fff!important}
+.gym-page.female-theme input,.gym-page.female-theme select{background:#211a2b!important;border-color:#d58ab5!important;color:#fff!important}
+.gym-page.male-theme .history-row{background:#142b3c!important;border-radius:9px;padding:10px}
+.gym-page.female-theme .history-row{background:#38263d!important;border-radius:9px;padding:10px}
+.gym-page.male-theme .gym-hero h2:after{content:"  /  PERFORMANCE";font-size:10px;letter-spacing:2px;color:#e0b45f;vertical-align:middle}
+.gym-page.female-theme .gym-hero h2:after{content:"  /  POWER & BALANCE";font-size:10px;letter-spacing:2px;color:#f0a6ca;vertical-align:middle}
