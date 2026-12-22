@@ -957,18 +957,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
 }
 
 
-/* Ultra-subtle TAYU wordmark watermark behind the login card */
+/* TAYU watermark positioned above the card so both remain clearly visible */
 .auth-watermark{
  position:absolute;z-index:0;pointer-events:none;
- left:50%;top:50%;width:min(68vw,680px);
- transform:translate(-50%,-50%);
+ left:50%;top:15%;width:min(52vw,560px);
+ transform:translateX(-50%);
  display:flex;align-items:center;justify-content:center;
- opacity:.022;
+ opacity:.065;
 }
 .auth-watermark img{
  display:block;width:100%;height:auto;object-fit:contain;
  filter:brightness(0) invert(1);
 }
 @media(max-width:600px){
- .auth-watermark{width:88vw;opacity:.018}
+ .auth-watermark{top:10%;width:74vw;opacity:.052}
 }
