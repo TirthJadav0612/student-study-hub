@@ -789,3 +789,92 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
 @media(prefers-reduced-motion:reduce){
  .auth-screen:before,.auth-screen:after,.auth-orb{animation:none!important}
 }
+
+
+/* TAYU signature login — quiet luxury / precision studio */
+.auth-screen{
+ min-height:100svh;display:grid;place-items:center;padding:clamp(18px,4vw,48px);
+ overflow:hidden;isolation:isolate;background:
+  radial-gradient(ellipse at 50% 48%,rgba(137,151,172,.12),transparent 38%),
+  radial-gradient(ellipse at 12% 12%,rgba(255,255,255,.045),transparent 30%),
+  linear-gradient(135deg,#080a0d 0%,#11151b 48%,#07090c 100%);
+ color:#f4f5f7;
+}
+.auth-screen:before{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ width:min(76vw,900px);aspect-ratio:1;left:50%;top:50%;
+ border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);
+ background:conic-gradient(from 30deg,transparent 0 8%,rgba(235,240,248,.88) 10%,rgba(66,75,89,.72) 13%,rgba(255,255,255,.94) 16%,rgba(31,37,47,.92) 21%,transparent 26% 44%,rgba(205,215,228,.38) 48%,transparent 52% 100%);
+ -webkit-mask:radial-gradient(circle,transparent 0 34%,#000 35% 39%,transparent 40% 100%);
+ mask:radial-gradient(circle,transparent 0 34%,#000 35% 39%,transparent 40% 100%);
+ filter:blur(.3px) drop-shadow(0 0 35px rgba(205,218,236,.13));
+ opacity:.38;animation:tayu-signature-ring 34s linear infinite;
+}
+.auth-screen:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ width:min(46vw,520px);aspect-ratio:1;right:-8%;top:-22%;border-radius:50%;
+ background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9),rgba(194,205,220,.45) 3%,rgba(83,94,111,.18) 12%,rgba(15,19,26,.08) 34%,transparent 67%);
+ filter:blur(2px);opacity:.5;
+}
+.auth-orb{
+ z-index:0;position:absolute;width:min(32vw,360px);aspect-ratio:1;left:4%;bottom:-20%;
+ border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.62),rgba(190,202,220,.16) 3%,rgba(67,79,98,.14) 18%,rgba(8,11,16,.02) 58%,transparent 70%);
+ filter:blur(1px);opacity:.55;animation:tayu-signature-float 18s ease-in-out infinite alternate;
+}
+.auth-card{
+ z-index:2;position:relative;width:min(430px,100%);padding:clamp(28px,4vw,42px);
+ border:1px solid rgba(230,237,247,.17);border-radius:25px;
+ background:linear-gradient(145deg,rgba(30,35,44,.82),rgba(12,15,21,.88));
+ box-shadow:inset 0 1px rgba(255,255,255,.16),inset 0 -1px rgba(255,255,255,.035),0 35px 110px rgba(0,0,0,.62),0 0 80px rgba(165,181,205,.055);
+ -webkit-backdrop-filter:blur(34px) saturate(145%);backdrop-filter:blur(34px) saturate(145%);
+}
+.auth-card:after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(125deg,rgba(255,255,255,.07),transparent 27%,transparent 72%,rgba(210,222,240,.035));
+}
+.auth-card>*{position:relative;z-index:1}
+.auth-brand{margin-bottom:35px;min-height:28px}
+.auth-wordmark{width:112px;height:auto;max-height:34px;object-fit:contain;filter:brightness(0) invert(1);opacity:.96}
+.auth-kicker{font-size:9px;letter-spacing:2.1px;color:#aeb9c9;font-weight:700}
+.auth-card h1{font-size:clamp(29px,4vw,34px);line-height:1.12;letter-spacing:-1.45px;font-weight:650;color:#f7f8fa;margin:13px 0 9px}
+.auth-sub{font-size:12px;line-height:1.7;color:#a1aab8;margin:0 0 28px}
+.auth-card form{gap:10px}
+.auth-card label{font-size:10px;letter-spacing:.25px;color:#c2cad5;font-weight:600;margin-top:7px}
+.auth-card input{
+ height:49px;border-radius:11px;padding:0 15px;font-size:12px;color:#f5f6f8;
+ border:1px solid rgba(226,234,245,.13);background:rgba(255,255,255,.045);
+ box-shadow:inset 0 1px rgba(255,255,255,.035);transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.auth-card input::placeholder{color:#707b8b}
+.auth-card input:focus{border-color:rgba(208,220,239,.56);background:rgba(255,255,255,.075);box-shadow:0 0 0 3px rgba(192,207,229,.09),inset 0 1px rgba(255,255,255,.08)}
+.auth-submit{
+ height:49px;margin-top:15px;border:1px solid rgba(255,255,255,.58);
+ border-radius:11px;background:linear-gradient(110deg,#f4f5f7,#c9d0da 55%,#edf0f4);
+ color:#11151b;font-size:12px;font-weight:750;letter-spacing:.15px;
+ box-shadow:0 10px 28px rgba(0,0,0,.24),inset 0 1px #fff;
+ transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+}
+.auth-submit:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05);box-shadow:0 14px 32px rgba(0,0,0,.32),inset 0 1px #fff}
+.auth-submit:disabled{opacity:.55}
+.auth-switch{font-size:10px;color:#9ba5b3;margin-top:23px}
+.auth-switch button{color:#f0f2f6;text-decoration:underline;text-decoration-color:rgba(240,242,246,.4);text-underline-offset:3px}
+.android-download-link{display:block;text-align:center;margin-top:19px;color:#b7c0cd;font-size:10px;text-decoration:none;transition:color .2s ease}
+.android-download-link:hover{color:#fff}
+.auth-message{font-size:11px;line-height:1.6;color:#c4d8ca;text-align:center;margin-top:15px}
+.setup-note{border-color:rgba(205,216,232,.18);background:rgba(205,216,232,.06);color:#cbd5e2}
+.setup-note span{color:#aeb8c6}.setup-note b{color:#f2f4f7}
+.auth-foot{font-size:9px;letter-spacing:.3px;color:#778291;margin-top:25px}
+@keyframes tayu-signature-ring{from{rotate:0deg}to{rotate:360deg}}
+@keyframes tayu-signature-float{from{transform:translate3d(0,0,0) scale(.94)}to{transform:translate3d(22px,-18px,0) scale(1.06)}}
+@media(max-width:600px){
+ .auth-screen{padding:18px;min-height:100svh}
+ .auth-screen:before{width:125vw;left:45%;opacity:.24}
+ .auth-screen:after{width:72vw;right:-28%;top:-8%;opacity:.32}
+ .auth-orb{width:55vw;left:-14%;bottom:-8%;opacity:.38}
+ .auth-card{padding:29px 23px;border-radius:21px}
+ .auth-brand{margin-bottom:29px}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-screen:before,.auth-orb{animation:none!important}
+ .auth-submit{transition:none!important}
+}
