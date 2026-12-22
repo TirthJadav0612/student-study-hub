@@ -1077,3 +1077,96 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
 @media(prefers-reduced-motion:reduce){
   .auth-screen:before,.auth-screen:after,.auth-card:before,.auth-card:after{animation:none!important}
 }
+
+/* TAYU login v2 — textured smoke, stable motion (no pulsing blur) */
+.auth-screen{
+  background:#030405!important;
+  overflow:hidden!important;
+  isolation:isolate;
+}
+.auth-screen:before,.auth-screen:after{display:none!important;animation:none!important;filter:none!important}
+.auth-smoke-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.auth-smoke{
+  position:absolute;z-index:0;pointer-events:none;
+  width:150vw;height:125vh;left:-25vw;top:-12vh;
+  opacity:.72;
+  background:
+    radial-gradient(ellipse 23% 17% at 12% 38%,rgba(244,246,250,.78),transparent 74%),
+    radial-gradient(ellipse 30% 21% at 32% 22%,rgba(156,164,177,.68),transparent 76%),
+    radial-gradient(ellipse 25% 18% at 56% 43%,rgba(229,233,240,.62),transparent 75%),
+    radial-gradient(ellipse 34% 23% at 82% 28%,rgba(133,142,157,.66),transparent 76%),
+    radial-gradient(ellipse 27% 19% at 72% 72%,rgba(218,223,232,.54),transparent 75%),
+    radial-gradient(ellipse 34% 22% at 28% 78%,rgba(119,128,143,.60),transparent 76%);
+  -webkit-filter:url(#tayuSmokeDistort) blur(7px);
+  filter:url(#tayuSmokeDistort) blur(7px);
+  transform:translate3d(0,0,0);
+  will-change:transform;
+}
+.auth-smoke-one{animation:tayuSmokeDriftA 42s ease-in-out infinite alternate}
+.auth-smoke-two{
+  opacity:.48;transform:scale(1.12) translate3d(0,0,0);
+  background:
+    radial-gradient(ellipse 25% 16% at 18% 20%,rgba(255,255,255,.58),transparent 75%),
+    radial-gradient(ellipse 36% 20% at 48% 58%,rgba(177,185,198,.62),transparent 76%),
+    radial-gradient(ellipse 25% 18% at 82% 42%,rgba(240,243,248,.55),transparent 75%),
+    radial-gradient(ellipse 30% 19% at 62% 86%,rgba(111,120,136,.58),transparent 76%);
+  -webkit-filter:url(#tayuSmokeDistort) blur(11px);
+  filter:url(#tayuSmokeDistort) blur(11px);
+  animation:tayuSmokeDriftB 58s ease-in-out infinite alternate;
+}
+.auth-smoke-three{
+  opacity:.28;top:8vh;left:-15vw;width:130vw;height:95vh;
+  background:
+    radial-gradient(ellipse 34% 22% at 30% 38%,rgba(255,255,255,.55),transparent 76%),
+    radial-gradient(ellipse 30% 20% at 76% 66%,rgba(183,191,204,.52),transparent 76%);
+  -webkit-filter:url(#tayuSmokeDistort) blur(15px);
+  filter:url(#tayuSmokeDistort) blur(15px);
+  animation:tayuSmokeDriftC 51s ease-in-out infinite alternate;
+}
+.auth-card{
+  z-index:2!important;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(236,240,247,.22)!important;
+  background:linear-gradient(145deg,rgba(24,27,34,.84),rgba(8,10,14,.88))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.16),0 28px 90px rgba(0,0,0,.72),0 0 38px rgba(215,222,233,.08)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(115%)!important;
+  backdrop-filter:blur(20px) saturate(115%)!important;
+}
+.auth-card:before,.auth-card:after{display:none!important}
+.auth-card-smoke{
+  position:absolute;z-index:0;inset:-18%;pointer-events:none;
+  opacity:.52;
+  background:
+    radial-gradient(ellipse 42% 28% at 10% 48%,rgba(245,247,251,.34),transparent 74%),
+    radial-gradient(ellipse 45% 30% at 90% 58%,rgba(154,164,180,.32),transparent 75%),
+    radial-gradient(ellipse 50% 24% at 48% 0%,rgba(225,230,238,.22),transparent 76%),
+    radial-gradient(ellipse 42% 30% at 54% 100%,rgba(117,127,144,.22),transparent 76%);
+  -webkit-filter:url(#tayuSmokeDistort) blur(9px);
+  filter:url(#tayuSmokeDistort) blur(9px);
+  animation:tayuCardMist 18s ease-in-out infinite alternate;
+}
+.auth-card>*:not(.auth-card-smoke){position:relative;z-index:1}
+@keyframes tayuSmokeDriftA{
+  from{transform:translate3d(-3vw,-2vh,0) scale(1) rotate(-2deg)}
+  to{transform:translate3d(4vw,3vh,0) scale(1.07) rotate(2deg)}
+}
+@keyframes tayuSmokeDriftB{
+  from{transform:translate3d(4vw,2vh,0) scale(1.12) rotate(2deg)}
+  to{transform:translate3d(-4vw,-3vh,0) scale(1.04) rotate(-2deg)}
+}
+@keyframes tayuSmokeDriftC{
+  from{transform:translate3d(-2vw,3vh,0) scale(1) }
+  to{transform:translate3d(3vw,-3vh,0) scale(1.08)}
+}
+@keyframes tayuCardMist{
+  from{transform:translate3d(-8px,3px,0) scale(.98);opacity:.32}
+  to{transform:translate3d(8px,-4px,0) scale(1.04);opacity:.62}
+}
+@media(max-width:600px){
+  .auth-smoke{width:190vw;height:125vh;left:-45vw;top:-12vh;opacity:.62}
+  .auth-smoke-two{opacity:.42}
+  .auth-smoke-three{opacity:.24}
+  .auth-card{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+  .auth-smoke,.auth-card-smoke{animation:none!important}
+}
