@@ -674,3 +674,39 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
 @media(prefers-reduced-motion:reduce){
  .auth-screen:before,.auth-screen:after,.auth-orb{animation:none!important}
 }
+
+
+/* Cursor/touch-reactive parallax for the liquid-metal login scene */
+.auth-screen{
+ --pointer-x:0;--pointer-y:0;
+ perspective:1100px;
+ touch-action:pan-y;
+}
+.auth-screen:before,.auth-screen:after,.auth-orb{
+ transition:translate .24s cubic-bezier(.2,.8,.2,1),rotate .24s cubic-bezier(.2,.8,.2,1);
+}
+.auth-screen:before{
+ translate:calc(var(--pointer-x)*18px) calc(var(--pointer-y)*14px);
+ rotate:x calc(var(--pointer-y)*4deg);
+}
+.auth-screen:after{
+ translate:calc(var(--pointer-x)*-24px) calc(var(--pointer-y)*-17px);
+ rotate:y calc(var(--pointer-x)*-6deg);
+}
+.auth-orb{
+ translate:calc(var(--pointer-x)*-32px) calc(var(--pointer-y)*-22px);
+ rotate:calc(var(--pointer-x)*5deg);
+}
+.auth-card{
+ transform:perspective(1100px) rotateX(calc(var(--pointer-y)*-1.05deg)) rotateY(calc(var(--pointer-x)*1.05deg));
+ transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+@media(hover:none){
+ .auth-screen:before{translate:calc(var(--pointer-x)*10px) calc(var(--pointer-y)*8px)}
+ .auth-screen:after{translate:calc(var(--pointer-x)*-12px) calc(var(--pointer-y)*-9px)}
+ .auth-orb{translate:calc(var(--pointer-x)*-16px) calc(var(--pointer-y)*-12px)}
+ .auth-card{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-screen:before,.auth-screen:after,.auth-orb,.auth-card{transition:none!important;translate:none!important;rotate:none!important;transform:none!important}
+}
