@@ -878,3 +878,80 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
  .auth-screen:before,.auth-orb{animation:none!important}
  .auth-submit{transition:none!important}
 }
+
+ 
+/* TAYU login refinement · compact card + calm fintech wave field */
+.auth-screen{
+ min-height:100svh;
+ padding:clamp(16px,3vw,32px);
+ perspective:none;
+ background:
+  radial-gradient(ellipse at 50% 48%,rgba(128,145,169,.10),transparent 38%),
+  linear-gradient(145deg,#080a0e 0%,#10141a 52%,#080a0e 100%);
+}
+.auth-screen:before{
+ content:"";
+ position:absolute;z-index:0;pointer-events:none;
+ left:-12%;right:-12%;top:12%;height:72%;
+ width:124%;aspect-ratio:auto;
+ border-radius:48% 52% 0 0 / 20% 24% 0 0;
+ transform:none;rotate:none;translate:none;
+ background:
+  radial-gradient(ellipse at 50% 100%,rgba(193,207,226,.13),transparent 58%),
+  linear-gradient(178deg,transparent 0 38%,rgba(178,194,216,.035) 48%,rgba(225,233,244,.10) 50%,rgba(130,148,173,.035) 53%,transparent 68%);
+ filter:blur(1px);opacity:.8;
+ -webkit-mask:linear-gradient(to bottom,transparent 0%,#000 28%,#000 78%,transparent 100%);
+ mask:linear-gradient(to bottom,transparent 0%,#000 28%,#000 78%,transparent 100%);
+ animation:tayu-wave-drift 22s ease-in-out infinite alternate;
+}
+.auth-screen:after{
+ content:"";
+ position:absolute;z-index:0;pointer-events:none;
+ left:-15%;right:-15%;top:32%;width:130%;height:58%;
+ border-radius:50%;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(194,207,224,.09),transparent 62%),
+  linear-gradient(182deg,transparent 0 44%,rgba(211,222,237,.07) 49%,rgba(108,127,153,.025) 52%,transparent 62%);
+ filter:blur(8px);opacity:.72;
+ animation:tayu-wave-drift-secondary 29s ease-in-out infinite alternate;
+}
+.auth-orb{display:none!important;animation:none!important}
+.auth-card{
+ width:min(380px,100%);
+ padding:27px 29px;
+ border-radius:21px;
+ transform:none!important;
+ border:1px solid rgba(230,237,247,.16);
+ background:linear-gradient(145deg,rgba(28,33,42,.78),rgba(11,14,20,.84));
+ box-shadow:inset 0 1px rgba(255,255,255,.14),0 24px 76px rgba(0,0,0,.48),0 0 55px rgba(165,181,205,.045);
+ -webkit-backdrop-filter:blur(26px) saturate(135%);
+ backdrop-filter:blur(26px) saturate(135%);
+}
+.auth-brand{margin-bottom:22px}
+.auth-wordmark{width:98px;max-height:29px}
+.auth-card h1{font-size:clamp(25px,3vw,29px);margin:10px 0 6px}
+.auth-sub{font-size:11px;line-height:1.55;margin-bottom:18px}
+.auth-card form{gap:7px}
+.auth-card label{margin-top:5px}
+.auth-card input{height:43px}
+.auth-submit{height:43px;margin-top:11px}
+.auth-switch{margin-top:17px}
+.auth-foot{margin-top:18px}
+@keyframes tayu-wave-drift{
+ 0%{transform:translate3d(-1.5%,0,0) scaleY(.96)}
+ 100%{transform:translate3d(1.5%,-2.5%,0) scaleY(1.04)}
+}
+@keyframes tayu-wave-drift-secondary{
+ 0%{transform:translate3d(1.5%,1%,0) scaleX(.98)}
+ 100%{transform:translate3d(-1.5%,-2%,0) scaleX(1.03)}
+}
+@media(max-width:600px){
+ .auth-screen{padding:16px}
+ .auth-card{width:min(360px,100%);padding:25px 22px;border-radius:19px}
+ .auth-brand{margin-bottom:20px}
+ .auth-screen:before{top:18%;height:62%;opacity:.58}
+ .auth-screen:after{top:39%;height:45%;opacity:.48}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-screen:before,.auth-screen:after{animation:none!important}
+}
