@@ -13,13 +13,15 @@ const plans:Record<string,string[]> = {
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function read():Log[]{try{return JSON.parse(localStorage.getItem('tayu-gym-logs')||'[]')}catch{return []}}
 export default function Gym(){
+ const [profile,setProfile]=useState<'male'|'female'|''>(()=>{try{return (localStorage.getItem('tayu-gym-profile') as 'male'|'female')||''}catch{return ''}});
  const [logs,setLogs]=useState<Log[]>(read),[day,setDay]=useState(Object.keys(plans)[(new Date().getDay()+6)%7]),[date,setDate]=useState(today),[exercise,setExercise]=useState(''),[sets,setSets]=useState('3'),[reps,setReps]=useState('10'),[weight,setWeight]=useState(''),[error,setError]=useState('');
  const save=(next:Log[])=>{try{localStorage.setItem('tayu-gym-logs',JSON.stringify(next));setLogs(next);setError('')}catch{setError('Could not save on this device. Check browser storage.')}};
  const add=()=>{const s=Number(sets),r=Number(reps),w=Number(weight);if(!exercise.trim()||!date||!Number.isInteger(s)||s<1||!Number.isInteger(r)||r<1||!Number.isFinite(w)||w<0){setError('Enter an exercise, date, positive sets and reps, and a valid weight.');return}save([{id:Date.now().toString()+Math.random(),date,exercise:exercise.trim(),sets:s,reps:r,weight:w},...logs]);setExercise('');setWeight('')};
  const weekStart=new Date();weekStart.setHours(0,0,0,0);weekStart.setDate(weekStart.getDate()-(weekStart.getDay()+6)%7);const end=new Date(weekStart);end.setDate(end.getDate()+7);
  const days=new Set(logs.filter(l=>{const d=new Date(l.date+'T00:00:00');return d>=weekStart&&d<end}).map(l=>l.date)).size;
- return <section className="panel glass page-panel" style={{display:'grid',gap:16}}>
- <div><small className="overline">FITNESS & RECOVERY</small><h2>Gym section</h2><p className="muted">A simple five-day starter plan for a lean, athletic physique.</p></div>
+ return <section className={`panel glass page-panel gym-page ${profile?profile+'-theme':''}`} style={{display:'grid',gap:16}}>
+ <div className="gym-hero"><small className="overline">FITNESS • STRENGTH • RECOVERY</small><h2>Train with purpose.</h2><p className="muted">Your personal fitness space. Choose your interface theme to get started.</p><div className="gym-profile-picker"><span>Choose your profile</span><button type="button" className={profile==='male'?'chosen':''} onClick={()=>{setProfile('male');try{localStorage.setItem('tayu-gym-profile','male')}catch{}}}>♂ Male</button><button type="button" className={profile==='female'?'chosen':''} onClick={()=>{setProfile('female');try{localStorage.setItem('tayu-gym-profile','female')}catch{}}}>♀ Female</button></div></div>
+ {!profile&&<p className="muted">Select Male or Female to apply your gym interface theme. You can change it anytime.</p>}
  <div className="revision-stats"><div><small>Training days this week</small><b>{days} / 5</b></div><div><small>Exercises logged</small><b>{logs.length}</b></div></div>
  <label className="planner-label">Weekly workout plan</label>
  <select className="planner-field" value={day} onChange={e=>setDay(e.target.value)}>{Object.keys(plans).map(d=><option key={d}>{d}</option>)}</select>
