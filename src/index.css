@@ -974,3 +974,27 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
  .auth-watermark{top:clamp(20px,4vh,34px);width:min(48vw,205px);opacity:.17}
  .auth-card{margin-top:54px}
 }
+
+/* Keep the planner action reachable on portrait phones. */
+@media (max-width: 700px) {
+ .modal-bg:has(.planner-modal) { padding: 8px; align-items: center; }
+ .planner-modal {
+  box-sizing: border-box;
+  width: min(100%, 480px);
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-bottom: 72px;
+  padding-bottom: 12px;
+ }
+ .planner-modal > button.primary.wide {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  min-height: 46px;
+  margin-top: 10px;
+  box-shadow: 0 -6px 14px rgba(0,0,0,.2);
+ }
+ .planner-modal .planner-form-row { grid-template-columns: minmax(0,1fr); }
+}
