@@ -998,3 +998,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
  }
  .planner-modal .planner-form-row { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Stack chapter entry fields on portrait phones. */
+@media (max-width: 700px) {
+ .chapter-add-form { grid-template-columns: minmax(0,1fr) !important; align-items: stretch !important; gap: 10px !important; }
+ .chapter-add-form > label { min-width: 0; }
+ .chapter-add-form > button { width: 100%; min-height: 46px; }
+}
