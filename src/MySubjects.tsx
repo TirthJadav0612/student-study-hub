@@ -23,7 +23,7 @@ export default function MySubjects({subjects,onAdd,onDelete,onChaptersChange}:{s
  </article>})}
  </div>
  {current&&<section style={{marginTop:24}}><hr/><div className="panel-head"><div><small className="overline">SUBJECT WORKSPACE</small><h2>{current.name}</h2></div><button className="soft" onClick={()=>setSelected('')}>Close</button></div>
- <h3>Add a chapter</h3><div style={{display:'grid',gridTemplateColumns:'minmax(180px,2fr) minmax(140px,1fr) auto',gap:10,alignItems:'end'}}>
+ <h3>Add a chapter</h3><div className="chapter-add-form" style={{display:'grid',gridTemplateColumns:'minmax(180px,2fr) minmax(140px,1fr) auto',gap:10,alignItems:'end'}}>
  <label>Chapter name<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="e.g. Chapter 1 – Introduction" style={{display:'block',width:'100%',boxSizing:'border-box'}}/></label>
  <label>Status<select value={status} onChange={e=>setStatus(e.target.value)} style={{display:'block',width:'100%'}}><option>Not started</option><option>In progress</option><option>Completed</option></select></label>
  <button className="primary" disabled={busy||!title.trim()} onClick={addChapter}>Add chapter</button></div>
