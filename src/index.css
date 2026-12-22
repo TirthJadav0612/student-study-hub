@@ -710,3 +710,86 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
 @media(prefers-reduced-motion:reduce){
  .auth-screen:before,.auth-screen:after,.auth-orb,.auth-card{transition:none!important;translate:none!important;rotate:none!important;transform:none!important}
 }
+
+
+/* TAYU login · floating glass geometry (option 4) */
+.auth-screen{
+ background:
+  radial-gradient(ellipse at 50% 48%,rgba(115,145,190,.16),transparent 42%),
+  radial-gradient(ellipse at 12% 88%,rgba(88,116,160,.12),transparent 34%),
+  linear-gradient(145deg,#080d17 0%,#111b2b 52%,#070b13 100%);
+}
+.auth-screen:before,.auth-screen:after{
+ border-radius:0;
+ filter:drop-shadow(0 32px 42px rgba(0,0,0,.38));
+}
+.auth-screen:before{
+ width:min(46vw,510px);height:min(46vw,510px);min-width:280px;min-height:280px;
+ left:calc(50% - min(22vw,260px));top:47%;
+ clip-path:polygon(50% 0,100% 25%,100% 76%,50% 100%,0 76%,0 25%);
+ background:
+  linear-gradient(150deg,rgba(255,255,255,.7),transparent 36%) 0 0/100% 100%,
+  linear-gradient(145deg,rgba(220,237,255,.20) 0 49.5%,rgba(116,157,207,.13) 50% 100%);
+ border:1px solid rgba(225,239,255,.45);
+ box-shadow:inset 0 1px 28px rgba(255,255,255,.22),inset -24px -20px 55px rgba(69,105,151,.2),0 35px 90px rgba(0,0,0,.38);
+ opacity:.78;
+ animation:tayu-glass-cube 22s ease-in-out infinite alternate;
+}
+.auth-screen:after{
+ width:min(28vw,310px);height:min(28vw,310px);min-width:175px;min-height:175px;
+ left:calc(50% + min(27vw,315px));top:calc(50% - min(17vw,190px));
+ clip-path:polygon(50% 0,100% 25%,100% 76%,50% 100%,0 76%,0 25%);
+ background:
+  linear-gradient(145deg,rgba(255,255,255,.75),transparent 38%),
+  linear-gradient(135deg,rgba(198,224,255,.23),rgba(86,126,178,.08) 55%,rgba(230,242,255,.19));
+ border:1px solid rgba(231,242,255,.55);
+ box-shadow:inset 0 1px 24px rgba(255,255,255,.28),inset -15px -14px 30px rgba(74,112,163,.18),0 28px 65px rgba(0,0,0,.36);
+ opacity:.7;
+ animation:tayu-glass-cube-small 18s ease-in-out infinite alternate;
+}
+.auth-orb{
+ z-index:1;left:calc(50% - min(30vw,355px));top:calc(50% + min(17vw,190px));
+ width:min(19vw,215px);height:min(19vw,215px);min-width:125px;min-height:125px;
+ border-radius:26px;
+ background:
+  linear-gradient(135deg,rgba(255,255,255,.58),transparent 34%),
+  linear-gradient(145deg,rgba(198,224,255,.22),rgba(99,141,193,.10) 58%,rgba(238,247,255,.2));
+ border:1px solid rgba(230,242,255,.48);
+ box-shadow:inset 0 1px 24px rgba(255,255,255,.28),inset -16px -16px 32px rgba(75,112,160,.2),0 28px 65px rgba(0,0,0,.42);
+ filter:drop-shadow(0 25px 36px rgba(0,0,0,.5));
+ animation:tayu-glass-float 17s ease-in-out infinite alternate;
+}
+.auth-orb:before,.auth-orb:after{
+ content:"";position:absolute;display:block;inset:14%;
+ border:1px solid rgba(242,248,255,.48);border-radius:18px;
+ background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 60%);
+ transform:rotate(35deg) scale(.82);
+ box-shadow:inset 0 1px 15px rgba(255,255,255,.16),0 0 30px rgba(166,203,245,.12);
+}
+.auth-orb:after{inset:28%;transform:rotate(-28deg) scale(.9);opacity:.65}
+.auth-card{
+ border:1px solid rgba(222,237,255,.22);
+ background:linear-gradient(145deg,rgba(30,43,61,.78),rgba(10,17,28,.78));
+ box-shadow:inset 0 1px rgba(255,255,255,.2),0 30px 100px rgba(0,0,0,.55);
+}
+.auth-card:before{background:linear-gradient(135deg,rgba(255,255,255,.11),transparent 35%,transparent 70%,rgba(174,208,245,.06))}
+@keyframes tayu-glass-cube{
+ 0%{transform:translate(-50%,-50%) rotateX(12deg) rotateY(-24deg) rotateZ(-12deg) scale(.94)}
+ 100%{transform:translate(-46%,-54%) rotateX(-8deg) rotateY(22deg) rotateZ(8deg) scale(1.04)}
+}
+@keyframes tayu-glass-cube-small{
+ 0%{transform:translate(-50%,-50%) rotateX(-12deg) rotateY(24deg) rotateZ(16deg) scale(.92)}
+ 100%{transform:translate(-46%,-54%) rotateX(14deg) rotateY(-18deg) rotateZ(-8deg) scale(1.08)}
+}
+@keyframes tayu-glass-float{
+ 0%{transform:translate3d(-8px,8px,0) rotateX(8deg) rotateY(-14deg) rotateZ(-12deg)}
+ 100%{transform:translate3d(18px,-16px,0) rotateX(-8deg) rotateY(18deg) rotateZ(12deg)}
+}
+@media(max-width:600px){
+ .auth-screen:before{width:90vw;height:90vw;left:20%;top:25%;opacity:.58}
+ .auth-screen:after{width:55vw;height:55vw;left:88%;top:18%;opacity:.48}
+ .auth-orb{width:38vw;height:38vw;left:8%;top:78%;opacity:.65}
+}
+@media(prefers-reduced-motion:reduce){
+ .auth-screen:before,.auth-screen:after,.auth-orb{animation:none!important}
+}
