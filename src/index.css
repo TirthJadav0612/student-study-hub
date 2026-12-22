@@ -294,3 +294,27 @@ button{touch-action:manipulation}
 
 /* Keep the transparent TAYU wordmark visible in both themes */
 .light .tayu-wordmark,.light .auth-wordmark,.light .about-wordmark{filter:invert(1)}
+
+/* TAYU gym experience */
+.gym-page{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#111827f2,#17283bf0 55%,#111827f5);border-color:#5c91b955}
+.gym-page:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 90% 8%,#3d8dbb45,transparent 42%),linear-gradient(115deg,transparent 45%,#ffffff05 45%,transparent 70%);pointer-events:none}
+.gym-page.female-theme{background:linear-gradient(135deg,#21172bf5,#39233bf2 55%,#171b2cf5);border-color:#c77caa66}
+.gym-page.female-theme:before{background:radial-gradient(ellipse at 90% 8%,#d16b9c48,transparent 42%),radial-gradient(ellipse at 5% 95%,#8c6bd02b,transparent 45%)}
+.gym-page.male-theme:before{background:radial-gradient(ellipse at 90% 8%,#3d9acb55,transparent 42%),radial-gradient(ellipse at 5% 95%,#c28b3b20,transparent 45%)}
+.gym-page .gym-hero{padding:20px;border:1px solid #ffffff18;border-radius:14px;background:linear-gradient(120deg,#ffffff0b,#ffffff03);position:relative}
+.gym-page .gym-hero h2{font-size:clamp(25px,4vw,38px);letter-spacing:-1px;margin:9px 0;color:#f6f8ff}
+.gym-page .gym-hero .muted{color:#bdc8d8;font-size:11px}
+.gym-profile-picker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:20px}
+.gym-profile-picker>span{font-size:10px;color:#d1d9e8;margin-right:5px}
+.gym-profile-picker button{border:1px solid #ffffff35;background:#ffffff0b;color:#f4f6ff;border-radius:9px;padding:9px 15px;font-size:11px;cursor:pointer}
+.gym-profile-picker button.chosen{background:#d39b42;color:#171717;border-color:#e2b967;box-shadow:0 5px 18px #d39b4233}
+.gym-page.female-theme .gym-profile-picker button.chosen{background:#d77eaa;color:#211522;border-color:#efacd0;box-shadow:0 5px 18px #d77eaa33}
+.gym-page .overline{color:#c5d1e4}
+.gym-page h3,.gym-page h2{color:#f5f7ff}
+.gym-page .muted,.gym-page .privacy{color:#b7c3d4}
+.gym-page input,.gym-page select{background:#111827;color:#f4f6ff;border:1px solid #ffffff30;border-radius:8px;padding:9px;min-width:0}
+.gym-page .soft{border-color:#ffffff35;color:#f5f7ff;background:#ffffff10}
+.gym-page .history-row{border-color:#ffffff20}
+.gym-page.female-theme .primary{background:linear-gradient(115deg,#d77eaa,#986acb);box-shadow:0 6px 20px #d77eaa33}
+.gym-page.male-theme .primary{background:linear-gradient(115deg,#d6a64f,#3e8eb7);box-shadow:0 6px 20px #3e8eb733}
+@media(max-width:600px){.gym-page .gym-hero{padding:15px}.gym-profile-picker{gap:7px}}
