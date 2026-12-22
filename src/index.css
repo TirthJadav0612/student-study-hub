@@ -1005,3 +1005,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
  .chapter-add-form > label { min-width: 0; }
  .chapter-add-form > button { width: 100%; min-height: 46px; }
 }
+
+/* Portrait study goals: give the main action its own full-width row. */
+@media (max-width: 700px) {
+ .planner-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; gap:8px; }
+ .planner-controls > .primary { grid-column:1 / -1; width:100%; min-height:46px; }
+ .planner-controls > button { min-width:0; }
+ .modal-bg:has(.planner-modal) { overflow-y:auto; }
+ .planner-modal > button.primary.wide { display:flex; width:100%; justify-content:center; flex-shrink:0; }
+}
