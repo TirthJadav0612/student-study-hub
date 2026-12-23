@@ -42,7 +42,7 @@ jobs:
       - name: Verify Capacitor Android sync when native project exists
         run: if [ -d android ]; then npx cap sync android; else echo "No committed Android project on this branch; skipping native sync."; fi
       - name: Upload verified dependency lockfile
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: verified-dependency-lockfile
           path: |
