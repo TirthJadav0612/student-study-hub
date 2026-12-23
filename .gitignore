@@ -1,5 +1,18 @@
-node_modules
-dist
-.env
-.env.local
+# Dependencies and build output
+node_modules/
+dist/
 .DS_Store
+
+# All local environment files; keep only the safe template tracked
+.env*
+!.env.example
+!.env.*.example
+
+# Local hosting and Android signing credentials
+.vercel/
+android/local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
