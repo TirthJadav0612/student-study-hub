@@ -25,7 +25,7 @@ export default function SpotifyMusic({activeTab}:{activeTab:'workout'|'music'}){
  const current=playlists.find(item=>item.id===selected);
  useEffect(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(playlists))}catch{}},[playlists]);
  useEffect(()=>{try{if(selected)localStorage.setItem('tayu-music-selected',selected);else localStorage.removeItem('tayu-music-selected')}catch{}},[selected]);
- const addPlaylist=()=>{const parsed=parsePlaylist(link);if(!parsed){setError('Paste a valid public Spotify or YouTube playlist link.');return}if(playlists.some(item=>item.id===parsed.id&&item.provider===parsed.provider)){setSelected(parsed.provider+':'+parsed.id);setError('This playlist is already saved.');setLink('');return}const item={...parsed,id:parsed.provider+':'+parsed.id};setPlaylists(old=>[...old,item]);setSelected(item.id);setLink('');setError('')};
+ const addPlaylist=()=>{const parsed=parsePlaylist(link);if(!parsed){setError('Paste a valid public Spotify or YouTube playlist link.');return}if(playlists.some(item=>item.id===parsed.provider+':'+parsed.id)){setSelected(parsed.provider+':'+parsed.id);setError('This playlist is already saved.');setLink('');return}const item={...parsed,id:parsed.provider+':'+parsed.id};setPlaylists(old=>[...old,item]);setSelected(item.id);setLink('');setError('')};
  const removePlaylist=()=>{if(!current)return;const next=playlists.filter(item=>item.id!==current.id);setPlaylists(next);setSelected(next[0]?.id||'')};
  const playerHeight=current?.provider==='youtube'?(activeTab==='workout'?230:315):(activeTab==='workout'?152:352);
  return <div className={'gym-music-panel '+(activeTab==='workout'?'gym-music-compact':'')}>
