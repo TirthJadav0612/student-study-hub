@@ -1139,3 +1139,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
 .expense-delete:hover{color:#ef9b8b;background:#ef9b8b15}
 .expense-privacy{line-height:1.6}
 @media(max-width:700px){.expense-stats{grid-template-columns:1fr 1fr}.expense-stat:last-child{grid-column:1/-1}.expense-fields{grid-template-columns:1fr}.expense-month{align-items:flex-start;flex-direction:column}.expense-month input{max-width:none}.expense-form,.expense-history{padding:14px}.expense-intro h2{font-size:20px}.expense-row{gap:8px}.expense-row>strong{font-size:10px}}
+
+
+/* TAYU playlist-link music library */
+.gym-playlist-add{display:grid;gap:9px;min-width:0}
+.gym-playlist-add input{min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--text);font:inherit;font-size:12px;outline:none}
+.gym-playlist-add input:focus{border-color:rgba(169,154,255,.65)}
+.gym-playlist-provider{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+.gym-playlist-provider a{color:var(--text);text-decoration:none;opacity:.8}
+.gym-playlist-provider a:hover{opacity:1;text-decoration:underline}
+.gym-spotify-playlists .soft{justify-self:start}
+.gym-music-compact .gym-spotify-frame iframe{height:230px!important}
+@media(max-width:600px){.gym-music-compact .gym-spotify-frame iframe{height:230px!important}.gym-playlist-provider{font-size:10px}}
