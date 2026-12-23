@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: tayu-security-audit-${{ github.ref }}
@@ -20,6 +20,8 @@ jobs:
   audit:
     name: Dependency audit and production build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -39,9 +41,36 @@ jobs:
         run: npm run build
       - name: Verify Capacitor Android sync when native project exists
         run: if [ -d android ]; then npx cap sync android; else echo "No committed Android project on this branch; skipping native sync."; fi
-      - name: Commit verified lockfile on security branch
-        if: success() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/security/')
+      - name: Upload verified dependency lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-dependency-lockfile
+          path: |
+            package.json
+            package-lock.json
+          retention-days: 1
+
+  commit-lockfile:
+    name: Commit verified dependency lockfile
+    if: success() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/security/')
+    needs: audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out current branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Download verified lockfile
+        uses: actions/download-artifact@v4
+        with:
+          name: verified-dependency-lockfile
+          path: .audit-artifact
+      - name: Commit lockfile without exposing write token to npm scripts
         run: |
+          cmp package.json .audit-artifact/package.json
+          cp .audit-artifact/package-lock.json package-lock.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin "$GITHUB_REF_NAME"
