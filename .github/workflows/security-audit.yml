@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tayu-security-audit-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   audit:
     name: Dependency audit and production build
@@ -33,13 +37,17 @@ jobs:
         run: npm audit --audit-level=high
       - name: Build production app
         run: npm run build
+      - name: Verify Capacitor Android sync when native project exists
+        run: if [ -d android ]; then npx cap sync android; else echo "No committed Android project on this branch; skipping native sync."; fi
       - name: Commit verified lockfile on security branch
         if: success() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/security/')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
           git add package-lock.json
           if ! git diff --cached --quiet; then
             git commit -m "Add audited dependency lockfile [skip ci]"
-            git push
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
