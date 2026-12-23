@@ -17,6 +17,11 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function readLogs():Log[]{try{return JSON.parse(localStorage.getItem('tayu-gym-logs')||'[]')}catch{return []}}
 function readPlan():{selected:string[];plans:Record<string,DayPlan>}{try{const p=JSON.parse(localStorage.getItem('tayu-gym-plan')||'null');if(p&&Array.isArray(p.selected)&&p.plans)return p}catch{}return {selected:defaultSelected,plans:defaultPlans}}
 export default function Gym(){
+ const [gymTab,setGymTab]=useState<'workout'|'music'>('workout');
+ const [spotifyLink,setSpotifyLink]=useState(()=>{try{return localStorage.getItem('tayu-spotify-link')||''}catch{return ''}});
+ const [spotifyError,setSpotifyError]=useState('');
+ const spotifyEmbed=(()=>{try{const u=new URL(spotifyLink.trim());if(u.hostname!=='open.spotify.com')return '';const parts=u.pathname.split('/').filter(Boolean);if(!['playlist','album','track','artist','episode','show'].includes(parts[0])||!parts[1])return '';return 'https://open.spotify.com/embed/'+parts[0]+'/'+parts[1]+'?utm_source=generator'}catch{return ''}})();
+ const saveSpotifyLink=()=>{if(!spotifyEmbed){setSpotifyError('Paste a valid Spotify playlist, album, track, artist or podcast link.');return}try{localStorage.setItem('tayu-spotify-link',spotifyLink.trim());setSpotifyError('')}catch{setSpotifyError('Could not save this link on your device.')}};
  const [profile,setProfile]=useState<'male'|'female'|''>(()=>{try{return (localStorage.getItem('tayu-gym-profile') as 'male'|'female')||''}catch{return ''}});
  const [logs,setLogs]=useState<Log[]>(readLogs);
  const [plan,setPlan]=useState(readPlan);
@@ -35,6 +40,19 @@ export default function Gym(){
  const completed=new Set(logs.filter(l=>{const d=new Date(l.date+'T00:00:00');return d>=weekStart&&d<end}).map(l=>l.date)).size;
  return <section className={`panel glass page-panel gym-page ${profile?profile+'-theme':''}`} style={{display:'grid',gap:16}}>
  <div className="gym-hero"><small className="overline">FITNESS • STRENGTH • RECOVERY</small><h2>Train with purpose.</h2><p className="muted">Your personal fitness space. Choose your interface theme to get started.</p><div className="gym-profile-picker"><span>Choose your profile</span><button type="button" className={profile==='male'?'chosen':''} onClick={()=>{setProfile('male');try{localStorage.setItem('tayu-gym-profile','male')}catch{}}}>♂ Male</button><button type="button" className={profile==='female'?'chosen':''} onClick={()=>{setProfile('female');try{localStorage.setItem('tayu-gym-profile','female')}catch{}}}>♀ Female</button></div></div>
+ <div className="gym-mode-tabs" role="tablist" aria-label="Gym workspace">
+  <button type="button" role="tab" aria-selected={gymTab==='workout'} className={gymTab==='workout'?'active':''} onClick={()=>setGymTab('workout')}>🏋️ Workout</button>
+  <button type="button" role="tab" aria-selected={gymTab==='music'} className={gymTab==='music'?'active':''} onClick={()=>setGymTab('music')}>🎧 Music</button>
+ </div>
+ {gymTab==='music'?<div className="gym-music-panel">
+  <div><small className="overline">YOUR WORKOUT SOUNDTRACK</small><h3>Music for your session.</h3><p className="muted">Add a Spotify playlist, album or track and play it here while you train.</p></div>
+  <label className="planner-label" htmlFor="tayu-spotify-link">Spotify link</label>
+  <input id="tayu-spotify-link" type="url" value={spotifyLink} onChange={e=>{setSpotifyLink(e.target.value);setSpotifyError('')}} placeholder="https://open.spotify.com/playlist/..."/>
+  <button type="button" className="primary wide" onClick={saveSpotifyLink}>Load Spotify</button>
+  {spotifyError&&<p role="alert" className="gym-music-error">{spotifyError}</p>}
+  {spotifyEmbed?<div className="gym-spotify-frame"><iframe title="Spotify music player" src={spotifyEmbed} width="100%" height="352" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"/></div>:<div className="gym-music-empty"><span aria-hidden="true">♫</span><b>Your music player will appear here</b><small>Copy a playlist or song link from Spotify and paste it above.</small></div>}
+  <p className="muted gym-music-note">Spotify playback is provided by Spotify. Some tracks or features may require a Spotify account, and playback availability depends on Spotify.</p>
+ </div>:<>
  {!profile&&<p className="muted">Select Male or Female to apply your gym interface theme. You can change it anytime.</p>}
  <div className="revision-stats"><div><small>Training days this week</small><b>{completed} / {plan.selected.length}</b></div><div><small>Exercises logged</small><b>{logs.length}</b></div></div>
  <h3>My weekly schedule</h3>
@@ -59,5 +77,6 @@ export default function Gym(){
  <button className="primary wide" onClick={add}>Save exercise</button>{error&&<p role="alert">{error}</p>}
  <h3>Recent workout log</h3>{logs.length===0?<p className="muted">No exercises logged yet.</p>:logs.map(l=><div className="history-row" key={l.id}><div><b>{l.exercise}</b><small>{l.date} · {l.sets} × {l.reps} · {l.weight} kg</small></div><button className="soft" onClick={()=>save(logs.filter(x=>x.id!==l.id))}>Delete</button></div>)}
  <small className="privacy">Workout logs and your custom weekly plan are stored on this device only. Training days count unique dates with at least one logged exercise.</small>
+ </>}
  </section>
 }
