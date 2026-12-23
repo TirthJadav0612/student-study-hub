@@ -19,10 +19,6 @@ function readLogs():Log[]{try{return JSON.parse(localStorage.getItem('tayu-gym-l
 function readPlan():{selected:string[];plans:Record<string,DayPlan>}{try{const p=JSON.parse(localStorage.getItem('tayu-gym-plan')||'null');if(p&&Array.isArray(p.selected)&&p.plans)return p}catch{}return {selected:defaultSelected,plans:defaultPlans}}
 export default function Gym(){
  const [gymTab,setGymTab]=useState<'workout'|'music'>('workout');
- const [spotifyLink,setSpotifyLink]=useState(()=>{try{return localStorage.getItem('tayu-spotify-link')||''}catch{return ''}});
- const [spotifyError,setSpotifyError]=useState('');
- const spotifyEmbed=(()=>{try{const u=new URL(spotifyLink.trim());if(u.hostname!=='open.spotify.com')return '';const parts=u.pathname.split('/').filter(Boolean);if(!['playlist','album','track','artist','episode','show'].includes(parts[0])||!parts[1])return '';return 'https://open.spotify.com/embed/'+parts[0]+'/'+parts[1]+'?utm_source=generator'}catch{return ''}})();
- const saveSpotifyLink=()=>{if(!spotifyEmbed){setSpotifyError('Paste a valid Spotify playlist, album, track, artist or podcast link.');return}try{localStorage.setItem('tayu-spotify-link',spotifyLink.trim());setSpotifyError('')}catch{setSpotifyError('Could not save this link on your device.')}};
  const [profile,setProfile]=useState<'male'|'female'|''>(()=>{try{return (localStorage.getItem('tayu-gym-profile') as 'male'|'female')||''}catch{return ''}});
  const [logs,setLogs]=useState<Log[]>(readLogs);
  const [plan,setPlan]=useState(readPlan);
@@ -45,7 +41,7 @@ export default function Gym(){
   <button type="button" role="tab" aria-selected={gymTab==='workout'} className={gymTab==='workout'?'active':''} onClick={()=>setGymTab('workout')}>🏋️ Workout</button>
   <button type="button" role="tab" aria-selected={gymTab==='music'} className={gymTab==='music'?'active':''} onClick={()=>setGymTab('music')}>🎧 Music</button>
  </div>
- {gymTab==='music'?<>
+ {gymTab==='workout'&&<>
  {!profile&&<p className="muted">Select Male or Female to apply your gym interface theme. You can change it anytime.</p>}
  <div className="revision-stats"><div><small>Training days this week</small><b>{completed} / {plan.selected.length}</b></div><div><small>Exercises logged</small><b>{logs.length}</b></div></div>
  <h3>My weekly schedule</h3>
