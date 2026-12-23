@@ -1083,3 +1083,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
 .gym-music-empty small,.gym-music-note{font-size:11px;line-height:1.6}
 .gym-music-error{font-size:12px;color:#ff9c9c;margin:0}
 @media(max-width:600px){.gym-mode-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.gym-mode-tabs button{padding:11px 8px}.gym-spotify-frame iframe{height:352px}}
+
+
+/* TAYU Spotify account + persistent workout player */
+.gym-spotify-account{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+.gym-spotify-playlists{display:grid;gap:8px;min-width:0}
+.gym-spotify-playlists select{width:100%;min-width:0}
+.gym-spotify-mini{display:grid;gap:3px;padding:2px 2px 0}
+.gym-spotify-mini span{font-size:12px;font-weight:700;color:#f1f3f5}
+.gym-spotify-mini small{font-size:10px;color:rgba(255,255,255,.62)}
+.gym-music-compact{padding:10px 12px;gap:8px}
+.gym-music-compact .gym-spotify-frame iframe{height:152px!important}
