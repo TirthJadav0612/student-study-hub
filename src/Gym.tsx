@@ -46,7 +46,31 @@ export default function Gym(){
   <button type="button" role="tab" aria-selected={gymTab==='music'} className={gymTab==='music'?'active':''} onClick={()=>setGymTab('music')}>🎧 Music</button>
  </div>
  {gymTab==='music'?<>
-
+ {!profile&&<p className="muted">Select Male or Female to apply your gym interface theme. You can change it anytime.</p>}
+ <div className="revision-stats"><div><small>Training days this week</small><b>{completed} / {plan.selected.length}</b></div><div><small>Exercises logged</small><b>{logs.length}</b></div></div>
+ <h3>My weekly schedule</h3>
+ <p className="muted">Choose the days you want to work out. Tick a day for training or untick it for rest.</p>
+ <div className="planner-form-row">{weekdays.map(name=><label key={name} className="planner-label" style={{display:'flex',alignItems:'center',gap:7}}><input type="checkbox" checked={plan.selected.includes(name)} onChange={()=>toggleDay(name)}/>{name.slice(0,3)}</label>)}</div>
+ <div className="revision-stats"><div><small>Training days</small><b>{plan.selected.length} per week</b></div><div><small>Rest days</small><b>{7-plan.selected.length} per week</b></div></div>
+ <h3>Edit a day's workout</h3>
+ <p className="muted">Pick a day, give the workout a name, then add or remove exercises. Your changes save automatically.</p>
+ <label className="planner-label">1. Select day</label>
+ <select className="planner-field" value={day} onChange={e=>{setDay(e.target.value);setNewPlanExercise('')}}>{weekdays.map(name=><option key={name} value={name}>{name}{plan.selected.includes(name)?' · Training':' · Rest'}</option>)}</select>
+ <label className="planner-label">2. Workout name</label>
+ <input value={currentPlan.workout} onChange={e=>updateWorkout(e.target.value)} placeholder="Example: Push, Pull, Legs or Full Body"/>
+ <label className="planner-label">3. Exercises for {day}</label>
+ {currentPlan.exercises.length===0?<p className="muted">No exercises added yet.</p>:currentPlan.exercises.map((item:string,index:number)=><div className="history-row" key={index}><b>{item}</b><button type="button" className="soft" onClick={()=>removePlanExercise(index)}>Remove</button></div>)}
+ <div className="planner-form-row"><input value={newPlanExercise} onChange={e=>setNewPlanExercise(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addPlanExercise()}}} placeholder="Type an exercise name"/><button type="button" className="primary" onClick={addPlanExercise}>Add exercise</button></div>
+ <p className="muted">{plan.selected.includes(day)?'This is a training day.':'This day is set as a rest day.'}</p>
+ <p className="muted">Warm up first. Start with manageable weights, use controlled form and rest between sets. Stop if you feel sharp pain. Ask a qualified trainer for help with unfamiliar movements.</p>
+ <h3>Log a workout exercise</h3>
+ <label className="planner-label">Date</label><input type="date" value={date} onChange={e=>setDate(e.target.value)}/>
+ <label className="planner-label">Exercise</label><input value={exercise} onChange={e=>setExercise(e.target.value)} placeholder="e.g. Chest press"/>
+ <div className="planner-form-row"><div><label className="planner-label">Sets</label><input type="number" min="1" value={sets} onChange={e=>setSets(e.target.value)}/></div><div><label className="planner-label">Reps per set</label><input type="number" min="1" value={reps} onChange={e=>setReps(e.target.value)}/></div><div><label className="planner-label">Weight (kg)</label><input type="number" min="0" step="0.5" value={weight} onChange={e=>setWeight(e.target.value)} placeholder="0"/></div></div>
+ <button className="primary wide" onClick={add}>Save exercise</button>{error&&<p role="alert">{error}</p>}
+ <h3>Recent workout log</h3>{logs.length===0?<p className="muted">No exercises logged yet.</p>:logs.map(l=><div className="history-row" key={l.id}><div><b>{l.exercise}</b><small>{l.date} · {l.sets} × {l.reps} · {l.weight} kg</small></div><button className="soft" onClick={()=>save(logs.filter(x=>x.id!==l.id))}>Delete</button></div>)}
+ <small className="privacy">Workout logs and your custom weekly plan are stored on this device only. Training days count unique dates with at least one logged exercise.</small>
+ </>}
   <SpotifyMusic activeTab={gymTab}/>
  </section>
 }
