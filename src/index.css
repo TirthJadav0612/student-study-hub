@@ -1066,3 +1066,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
  .toast { bottom: calc(80px + env(safe-area-inset-bottom)) !important; }
  .signout-fab { bottom: calc(80px + env(safe-area-inset-bottom)) !important; }
 }
+
+
+/* TAYU Gym · workout and Spotify workspace */
+.gym-mode-tabs{display:flex;gap:8px;padding:5px;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:rgba(255,255,255,.035);width:fit-content;max-width:100%}
+.gym-mode-tabs button{border:0;border-radius:11px;padding:10px 17px;background:transparent;color:var(--muted,#aab0bb);font:inherit;font-size:12px;font-weight:650;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.gym-mode-tabs button.active{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.gym-music-panel{display:grid;gap:13px;min-width:0;padding:clamp(14px,2.5vw,22px);border:1px solid rgba(255,255,255,.11);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))}
+.gym-music-panel h3{margin:7px 0 5px}
+.gym-music-panel input{width:100%;min-width:0;box-sizing:border-box}
+.gym-spotify-frame{overflow:hidden;border-radius:13px;background:#121212;min-width:0}
+.gym-spotify-frame iframe{display:block;border:0;border-radius:13px;max-width:100%}
+.gym-music-empty{display:grid;justify-items:center;gap:8px;padding:34px 16px;text-align:center;border:1px dashed rgba(255,255,255,.18);border-radius:14px;background:rgba(0,0,0,.12)}
+.gym-music-empty span{font-size:30px;color:#1ed760}
+.gym-music-empty b{font-size:13px;color:#f1f3f5}
+.gym-music-empty small,.gym-music-note{font-size:11px;line-height:1.6}
+.gym-music-error{font-size:12px;color:#ff9c9c;margin:0}
+@media(max-width:600px){.gym-mode-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.gym-mode-tabs button{padding:11px 8px}.gym-spotify-frame iframe{height:352px}}
