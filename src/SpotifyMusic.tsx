@@ -1,43 +1,42 @@
 import {useEffect,useState} from 'react';
 
-type Playlist={id:string;name:string;images:{url:string}[];tracks:{total:number};uri:string};
-type Token={access_token:string;refresh_token?:string;expires_at:number};
-const TOKEN_KEY='tayu-spotify-token';
-const SELECTED_KEY='tayu-spotify-selected';
-const redirectUri=()=>window.location.origin+window.location.pathname;
-function randomString(length:number){const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';const bytes=crypto.getRandomValues(new Uint8Array(length));return Array.from(bytes,b=>chars[b%chars.length]).join('')}
-async function challengeFor(verifier:string){const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));return btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function readToken():Token|null{try{return JSON.parse(localStorage.getItem(TOKEN_KEY)||'null')}catch{return null}}
+type Provider='spotify'|'youtube';
+type SavedPlaylist={id:string;provider:Provider;name:string;embedUrl:string;originalUrl:string};
+const STORAGE_KEY='tayu-music-playlists';
+function readPlaylists():SavedPlaylist[]{try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(value)?value:[]}catch{return []}}
+function parsePlaylist(raw:string):SavedPlaylist|null{
+ let url:URL;try{url=new URL(raw.trim())}catch{return null}
+ const host=url.hostname.toLowerCase().replace(/^www\./,'');
+ if(host==='open.spotify.com'||host==='spotify.com'){
+  const parts=url.pathname.split('/').filter(Boolean);const index=parts.indexOf('playlist');const id=index>=0?parts[index+1]:'';if(!id||!/^[A-Za-z0-9]+$/.test(id))return null;
+  return {id,provider:'spotify',name:'Spotify playlist',embedUrl:'https://open.spotify.com/embed/playlist/'+id+'?utm_source=generator&theme=0',originalUrl:'https://open.spotify.com/playlist/'+id};
+ }
+ if(host==='youtube.com'||host==='m.youtube.com'||host==='music.youtube.com'||host==='youtu.be'){
+  const id=url.searchParams.get('list')||'';if(!id||!/^[A-Za-z0-9_-]+$/.test(id))return null;
+  return {id,provider:'youtube',name:'YouTube playlist',embedUrl:'https://www.youtube.com/embed?listType=playlist&list='+encodeURIComponent(id)+'&playsinline=1',originalUrl:url.toString()};
+ }
+ return null;
+}
 export default function SpotifyMusic({activeTab}:{activeTab:'workout'|'music'}){
- const clientId=(import.meta.env.VITE_SPOTIFY_CLIENT_ID as string|undefined)||'';
- const [token,setToken]=useState<Token|null>(readToken);
- const [playlists,setPlaylists]=useState<Playlist[]>([]);
- const [selected,setSelected]=useState(()=>{try{return localStorage.getItem(SELECTED_KEY)||''}catch{return ''}});
- const [loading,setLoading]=useState(false);
+ const [playlists,setPlaylists]=useState<SavedPlaylist[]>(readPlaylists);
+ const [selected,setSelected]=useState(()=>{try{return localStorage.getItem('tayu-music-selected')||''}catch{return ''}});
+ const [link,setLink]=useState('');
  const [error,setError]=useState('');
- const [account,setAccount]=useState('');
- const [loaded,setLoaded]=useState(false);
- const selectedPlaylist=playlists.find(p=>p.id===selected);
- const playerSrc=selected?'https://open.spotify.com/embed/playlist/'+selected+'?utm_source=generator&theme=0':'';
- const persistToken=(next:Token|null)=>{setToken(next);try{if(next)localStorage.setItem(TOKEN_KEY,JSON.stringify(next));else localStorage.removeItem(TOKEN_KEY)}catch{}};
- const refreshAccess=async(current:Token)=>{if(!current.refresh_token)throw new Error('Please reconnect Spotify.');const body=new URLSearchParams({grant_type:'refresh_token',refresh_token:current.refresh_token,client_id:clientId});const response=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});const data=await response.json();if(!response.ok)throw new Error(data.error_description||'Spotify session expired. Please reconnect.');const next={access_token:data.access_token,refresh_token:data.refresh_token||current.refresh_token,expires_at:Date.now()+(data.expires_in||3600)*1000};persistToken(next);return next};
- const getAccess=async()=>{if(!token)throw new Error('Connect your Spotify account first.');return token.expires_at>Date.now()+60000?token.access_token:(await refreshAccess(token)).access_token};
- const loadPlaylists=async()=>{if(!token)return;setLoading(true);setError('');try{const access=await getAccess();const playlistResponse=await fetch('https://api.spotify.com/v1/me/playlists?limit=50',{headers:{Authorization:'Bearer '+access}});if(playlistResponse.status===401)throw new Error('Spotify session expired. Disconnect and connect again.');const data=await playlistResponse.json();if(!playlistResponse.ok)throw new Error(data.error?.message||'Could not load your Spotify playlists.');setAccount('Spotify');setPlaylists(data.items||[]);if(!selected&&data.items?.[0]){setSelected(data.items[0].id);localStorage.setItem(SELECTED_KEY,data.items[0].id)}setLoaded(true)}catch(e){setError(e instanceof Error?e.message:'Could not load Spotify playlists.')}finally{setLoading(false)}};
- useEffect(()=>{let cancelled=false;const finish=async()=>{const params=new URLSearchParams(window.location.search);const code=params.get('code');const returnedState=params.get('state');const oauthError=params.get('error');if(!code&&!oauthError)return;if(oauthError){window.history.replaceState({},document.title,window.location.pathname);setError('Spotify connection was cancelled.');return}if(!code)return;window.history.replaceState({},document.title,window.location.pathname);const expected=sessionStorage.getItem('tayu-spotify-state');const verifier=sessionStorage.getItem('tayu-spotify-verifier');sessionStorage.removeItem('tayu-spotify-state');sessionStorage.removeItem('tayu-spotify-verifier');if(!expected||returnedState!==expected||!verifier){setError('Spotify security check failed. Please connect again.');return}setLoading(true);try{const body=new URLSearchParams({client_id:clientId,grant_type:'authorization_code',code,redirect_uri:redirectUri(),code_verifier:verifier});const response=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});const data=await response.json();if(!response.ok)throw new Error(data.error_description||'Spotify sign-in failed.');const next={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+(data.expires_in||3600)*1000};if(!cancelled){persistToken(next);setLoaded(false)}}catch(e){if(!cancelled)setError(e instanceof Error?e.message:'Spotify sign-in failed.')}finally{if(!cancelled)setLoading(false)}};finish();return()=>{cancelled=true}},[]);
- useEffect(()=>{if(token&&!loaded&&!loading)loadPlaylists()},[token,loaded]);
- const connect=async()=>{if(!clientId){setError('TAYU needs its Spotify Client ID configured before users can connect.');return}setError('');const verifier=randomString(64);const state=randomString(32);sessionStorage.setItem('tayu-spotify-verifier',verifier);sessionStorage.setItem('tayu-spotify-state',state);const challenge=await challengeFor(verifier);const params=new URLSearchParams({client_id:clientId,response_type:'code',redirect_uri:redirectUri(),code_challenge_method:'S256',code_challenge:challenge,state,scope:'playlist-read-private playlist-read-collaborative'});window.location.assign('https://accounts.spotify.com/authorize?'+params.toString())};
- const disconnect=()=>{persistToken(null);setPlaylists([]);setAccount('');setLoaded(false);setSelected('');try{localStorage.removeItem(SELECTED_KEY)}catch{}};
- const choose=(id:string)=>{setSelected(id);try{localStorage.setItem(SELECTED_KEY,id)}catch{}};
+ const current=playlists.find(item=>item.id===selected);
+ useEffect(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(playlists))}catch{}},[playlists]);
+ useEffect(()=>{try{if(selected)localStorage.setItem('tayu-music-selected',selected);else localStorage.removeItem('tayu-music-selected')}catch{}},[selected]);
+ const addPlaylist=()=>{const parsed=parsePlaylist(link);if(!parsed){setError('Paste a valid public Spotify or YouTube playlist link.');return}if(playlists.some(item=>item.id===parsed.id&&item.provider===parsed.provider)){setSelected(parsed.provider+':'+parsed.id);setError('This playlist is already saved.');setLink('');return}const item={...parsed,id:parsed.provider+':'+parsed.id};setPlaylists(old=>[...old,item]);setSelected(item.id);setLink('');setError('')};
+ const removePlaylist=()=>{if(!current)return;const next=playlists.filter(item=>item.id!==current.id);setPlaylists(next);setSelected(next[0]?.id||'')};
+ const playerHeight=current?.provider==='youtube'?(activeTab==='workout'?230:315):(activeTab==='workout'?152:352);
  return <div className={'gym-music-panel '+(activeTab==='workout'?'gym-music-compact':'')}>
-  {activeTab==='music'&&<><div><small className="overline">YOUR WORKOUT SOUNDTRACK</small><h3>Music for your session.</h3><p className="muted">Connect Spotify to browse your own playlists and play them inside TAYU.</p></div>
-   {!token?<button type="button" className="primary wide" onClick={connect}>♫ Connect Spotify account</button>:<div className="gym-spotify-account"><span>Connected to <b>{account||'Spotify'}</b></span><button type="button" className="soft" onClick={disconnect}>Disconnect</button></div>}
-   {token&&<><div className="gym-spotify-playlists"><label className="planner-label" htmlFor="tayu-spotify-playlist">Your playlists</label>{playlists.length? <select id="tayu-spotify-playlist" className="planner-field" value={selected} onChange={e=>choose(e.target.value)}>{playlists.map(p=><option key={p.id} value={p.id}>{p.name} · {p.tracks?.total??0} tracks</option>)}</select>:<button type="button" className="soft" onClick={loadPlaylists} disabled={loading}>Refresh playlists</button>}</div>{selectedPlaylist&&<p className="muted">Selected: {selectedPlaylist.name}</p>}</>}
-   {loading&&<p className="muted">Connecting to Spotify and loading your playlists…</p>}
+  {activeTab==='music'&&<><div><small className="overline">YOUR WORKOUT SOUNDTRACK</small><h3>Bring your own music.</h3><p className="muted">Paste a Spotify or YouTube playlist link. TAYU will open it in the official music player.</p></div>
+   <div className="gym-playlist-add"><label className="planner-label" htmlFor="tayu-playlist-link">Playlist link</label><input id="tayu-playlist-link" type="url" value={link} onChange={event=>setLink(event.target.value)} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();addPlaylist()}}} placeholder="Paste Spotify or YouTube playlist URL"/><button type="button" className="primary wide" onClick={addPlaylist}>＋ Add playlist</button></div>
    {error&&<p role="alert" className="gym-music-error">{error}</p>}
+   {playlists.length>0&&<div className="gym-spotify-playlists"><label className="planner-label" htmlFor="tayu-saved-playlist">Your saved playlists</label><select id="tayu-saved-playlist" className="planner-field" value={selected} onChange={event=>setSelected(event.target.value)}>{playlists.map(item=><option key={item.id} value={item.id}>{item.provider==='youtube'?'YouTube':'Spotify'} · {item.name}</option>)}</select><button type="button" className="soft" onClick={removePlaylist}>Remove selected playlist</button></div>}
   </>}
-  {activeTab==='workout'&&<div className="gym-spotify-mini"><span>♫ {selectedPlaylist?.name||(selected?'Your Spotify playlist':'Workout soundtrack')}</span><small>{selected?'Your music player stays here while you train.':'Open Music to connect Spotify and choose a playlist.'}</small></div>}
-  {selected&&<div className="gym-spotify-frame"><iframe title="Spotify playlist player" src={playerSrc} width="100%" height={activeTab==='workout'?152:352} frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"/></div>}
-  {activeTab==='music'&&!token&&<p className="muted gym-music-note">Your Spotify account is connected securely with Spotify's PKCE sign-in. TAYU does not ask for your Spotify password.</p>}
-  {activeTab==='music'&&token&&<p className="muted gym-music-note">The embedded Spotify player stays mounted when you switch to Workout. Tap Play once if your browser blocks autoplay. Playback and some features depend on your Spotify plan and Spotify's availability.</p>}
+  {activeTab==='workout'&&<div className="gym-spotify-mini"><span>♫ {current?current.name:'Workout soundtrack'}</span><small>{current?'Your selected playlist is ready below.':'Open Music and paste a Spotify or YouTube playlist link.'}</small></div>}
+  {current&&<><div className="gym-playlist-provider"><span>{current.provider==='youtube'?'YouTube playlist':'Spotify playlist'}</span><a href={current.originalUrl} target="_blank" rel="noreferrer">Open in {current.provider==='youtube'?'YouTube':'Spotify'} ↗</a></div><div className="gym-spotify-frame"><iframe title={current.provider==='youtube'?'YouTube playlist player':'Spotify playlist player'} src={current.embedUrl} width="100%" height={playerHeight} frameBorder="0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" loading="lazy"/></div></>}
+  {!current&&activeTab==='music'&&<div className="gym-music-empty"><span>♫</span><b>Your music library starts here</b><small>Add a playlist link above to listen inside TAYU.</small></div>}
+  {activeTab==='music'&&<p className="muted gym-music-note">Playlists are saved on this device. Public or unlisted playlists work best; private playlists and tracks that do not allow embedding may not play. Playback features are controlled by Spotify or YouTube.</p>}
  </div>
 }
