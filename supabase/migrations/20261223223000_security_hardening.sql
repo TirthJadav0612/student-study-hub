@@ -59,7 +59,7 @@ grant execute on function public.consume_ai_rate_limit(text) to authenticated;
 revoke all on function public.rls_auto_enable() from public, anon, authenticated;
 
 -- All application tables contain user-owned data. Remove unnecessary anonymous grants.
-revoke all on all tables in schema public from anon;
+revoke all on all tables in schema public from public, anon;
 grant select, insert, update, delete on all tables in schema public to authenticated;
 
 -- Prevent users from attaching their own rows to another user's parent records.
