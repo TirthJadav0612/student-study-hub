@@ -1,0 +1,46 @@
+name: TAYU security audit
+
+on:
+  push:
+    branches: [main, "security/**"]
+    paths-ignore:
+      - "package-lock.json"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    name: Dependency audit and production build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Generate a reproducible dependency lockfile
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Apply non-breaking dependency security updates
+        run: npm audit fix --package-lock-only --ignore-scripts
+      - name: Install exact locked dependencies
+        run: npm ci
+      - name: Check for high-severity dependency vulnerabilities
+        run: npm audit --audit-level=high
+      - name: Build production app
+        run: npm run build
+      - name: Commit verified lockfile on security branch
+        if: success() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/security/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add audited dependency lockfile [skip ci]"
+            git push
+          fi
