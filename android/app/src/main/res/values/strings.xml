@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TAYU</string>
+    <string name="title_activity_main">TAYU</string>
+    <string name="package_name">com.tayu.student</string>
+    <string name="custom_url_scheme">com.tayu.student</string>
+</resources>
