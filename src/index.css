@@ -1094,3 +1094,48 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#a99affaa!impo
 .gym-spotify-mini small{font-size:10px;color:rgba(255,255,255,.62)}
 .gym-music-compact{padding:10px 12px;gap:8px}
 .gym-music-compact .gym-spotify-frame iframe{height:152px!important}
+
+
+/* TAYU expenses tracker */
+.expense-page{display:grid;gap:16px}
+.expense-intro{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:5px 2px}
+.expense-intro h2{font:700 23px Manrope;margin:7px 0 0;letter-spacing:-.6px}
+.expense-intro .muted{margin:6px 0 0;font-size:11px}
+.expense-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;color:#b9aaff;background:#a99aff1c;border:1px solid #a99aff2b}
+.expense-month{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.expense-month input,.expense-history select{max-width:180px;min-width:0}
+.expense-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.expense-stat{min-width:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);display:grid;gap:8px}
+.light .expense-stat{background:#ffffffb8}
+.expense-stat small{font-size:10px;color:var(--muted)}
+.expense-stat b{font:700 20px Manrope;overflow-wrap:anywhere}
+.expense-stat span{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--muted)}
+.expense-form,.expense-history{padding:18px}
+.expense-type{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
+.expense-type button{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:7px;font-size:10px;cursor:pointer}
+.expense-type button.active{background:#a99aff28;color:var(--text)}
+.expense-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px 0 15px}
+.expense-fields label{display:grid;gap:7px;font-size:10px;color:var(--muted)}
+.expense-fields input,.expense-fields select,.expense-month input,.expense-history select{width:100%;min-height:39px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--soft);color:var(--text);font:inherit;font-size:11px;outline:none}
+.expense-fields select option,.expense-history select option{background:#17203a;color:#fff}
+.expense-fields input:focus,.expense-fields select:focus{border-color:#a99aff88}
+.expense-error{font-size:10px;color:#ff9b9b;margin:9px 0 0}
+.expense-empty{min-height:145px;display:grid;place-content:center;justify-items:center;gap:9px;color:var(--muted);text-align:center}
+.expense-empty svg{color:#a99aff}
+.expense-empty b{font-size:12px;color:var(--text)}
+.expense-empty span{font-size:10px}
+.expense-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.expense-row:last-child{border-bottom:0}
+.expense-row-icon{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center}
+.expense-row-icon.expense{color:#f0a18d;background:#f0a18d18}
+.expense-row-icon.income{color:#70cbb4;background:#70cbb418}
+.expense-row-info{flex:1;min-width:0;display:grid;gap:4px}
+.expense-row-info b{font-size:11px;overflow-wrap:anywhere}
+.expense-row-info small{font-size:9px;color:var(--muted)}
+.expense-row>strong{font-size:11px;white-space:nowrap}
+.expense-negative{color:#ef9b8b!important}
+.expense-positive{color:#70cbb4!important}
+.expense-delete{border:0;background:transparent;color:var(--muted);padding:7px;cursor:pointer;border-radius:7px}
+.expense-delete:hover{color:#ef9b8b;background:#ef9b8b15}
+.expense-privacy{line-height:1.6}
+@media(max-width:700px){.expense-stats{grid-template-columns:1fr 1fr}.expense-stat:last-child{grid-column:1/-1}.expense-fields{grid-template-columns:1fr}.expense-month{align-items:flex-start;flex-direction:column}.expense-month input{max-width:none}.expense-form,.expense-history{padding:14px}.expense-intro h2{font-size:20px}.expense-row{gap:8px}.expense-row>strong{font-size:10px}}
