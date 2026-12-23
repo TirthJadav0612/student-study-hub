@@ -13,7 +13,6 @@
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3",
     "@supabase/supabase-js": "^2.49.1",
-    "@vercel/oidc": "^4.0.0",
     "lucide-react": "^0.468.0",
     "pdfjs-dist": "^4.10.38",
     "react": "^18.3.1",
