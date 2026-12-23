@@ -3,9 +3,10 @@ import {useEffect,useState} from 'react';
 type Provider='spotify'|'youtube';
 type SavedPlaylist={id:string;provider:Provider;name:string;embedUrl:string;originalUrl:string};
 const STORAGE_KEY='tayu-music-playlists';
-function readPlaylists():SavedPlaylist[]{try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(value)?value:[]}catch{return []}}
+function readPlaylists():SavedPlaylist[]{try{const value=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(!Array.isArray(value))return [];return value.flatMap((entry:any)=>{const parsed=typeof entry?.originalUrl==='string'?parsePlaylist(entry.originalUrl):null;return parsed?[{...parsed,id:parsed.provider+':'+parsed.id}]:[]})}catch{return []}}
 function parsePlaylist(raw:string):SavedPlaylist|null{
  let url:URL;try{url=new URL(raw.trim())}catch{return null}
+ if(url.protocol!=='https:')return null;
  const host=url.hostname.toLowerCase().replace(/^www\./,'');
  if(host==='open.spotify.com'||host==='spotify.com'){
   const parts=url.pathname.split('/').filter(Boolean);const index=parts.indexOf('playlist');const id=index>=0?parts[index+1]:'';if(!id||!/^[A-Za-z0-9]+$/.test(id))return null;
@@ -13,7 +14,7 @@ function parsePlaylist(raw:string):SavedPlaylist|null{
  }
  if(host==='youtube.com'||host==='m.youtube.com'||host==='music.youtube.com'||host==='youtu.be'){
   const id=url.searchParams.get('list')||'';if(!id||!/^[A-Za-z0-9_-]+$/.test(id))return null;
-  return {id,provider:'youtube',name:'YouTube playlist',embedUrl:'https://www.youtube.com/embed?listType=playlist&list='+encodeURIComponent(id)+'&playsinline=1',originalUrl:url.toString()};
+  return {id,provider:'youtube',name:'YouTube playlist',embedUrl:'https://www.youtube.com/embed?listType=playlist&list='+encodeURIComponent(id)+'&playsinline=1',originalUrl:'https://www.youtube.com/playlist?list='+encodeURIComponent(id)};
  }
  return null;
 }
