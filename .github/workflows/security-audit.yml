@@ -69,12 +69,12 @@ jobs:
           path: .audit-artifact
       - name: Commit lockfile without exposing write token to npm scripts
         run: |
-          cmp package.json .audit-artifact/package.json
-          cp .audit-artifact/package-lock.json package-lock.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin "$GITHUB_REF_NAME"
           git rebase "origin/$GITHUB_REF_NAME"
+          cmp package.json .audit-artifact/package.json
+          cp .audit-artifact/package-lock.json package-lock.json
           git add package-lock.json
           if ! git diff --cached --quiet; then
             git commit -m "Add audited dependency lockfile [skip ci]"
