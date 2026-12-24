@@ -42,6 +42,30 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Register TAYU OAuth callback deep link
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          path = "android/app/src/main/AndroidManifest.xml"
+          tree = ET.parse(path)
+          root = tree.getroot()
+          ns = "{http://schemas.android.com/apk/res/android}"
+          activity = root.find(".//activity[@"+ns+"name='.MainActivity']")
+          if activity is None:
+              raise SystemExit("MainActivity not found in Android manifest")
+          for item in activity.findall("intent-filter"):
+              data = item.find("data")
+              if data is not None and data.get(ns+"scheme") == "com.tayu.student":
+                  break
+          else:
+              intent = ET.SubElement(activity, "intent-filter")
+              ET.SubElement(intent, "action", {ns+"name": "android.intent.action.VIEW"})
+              ET.SubElement(intent, "category", {ns+"name": "android.intent.category.DEFAULT"})
+              ET.SubElement(intent, "category", {ns+"name": "android.intent.category.BROWSABLE"})
+              ET.SubElement(intent, "data", {ns+"scheme": "com.tayu.student", ns+"host": "auth", ns+"path": "/callback"})
+          ET.indent(tree, space="    ")
+          tree.write(path, encoding="utf-8", xml_declaration=True)
+          PY
       - name: Generate TAYU launcher icon
         run: |
           npm install --no-save sharp @capacitor/assets
