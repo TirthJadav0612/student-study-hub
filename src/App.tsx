@@ -143,6 +143,7 @@ function AuthGate({children}:{children:ReactNode}){
  const [session,setSession]=useState<Session|null>(null),[loading,setLoading]=useState(true),[mode,setMode]=useState<'login'|'signup'>('login'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{
   if(!supabase){setLoading(false);return}
+  const client=supabase;
   let cancelled=false;
   let appUrlListener:{remove:()=>Promise<void>}|undefined;
   const handleAppUrl=async(url:string)=>{
@@ -150,7 +151,7 @@ function AuthGate({children}:{children:ReactNode}){
     const callback=new URL(url);
     const code=callback.searchParams.get('code');
     if(code){
-     const {data,error}=await supabase.auth.exchangeCodeForSession(code);
+     const {data,error}=await client.auth.exchangeCodeForSession(code);
      if(error)throw error;
      if(!cancelled&&data.session){setSession(data.session);setMessage('Signed in with Apple successfully.')}
      await Browser.close().catch(()=>undefined);
@@ -159,7 +160,7 @@ function AuthGate({children}:{children:ReactNode}){
     const params=new URLSearchParams(callback.hash.replace(/^#/,''));
     const access_token=params.get('access_token'),refresh_token=params.get('refresh_token');
     if(access_token&&refresh_token){
-     const {data,error}=await supabase.auth.setSession({access_token,refresh_token});
+     const {data,error}=await client.auth.setSession({access_token,refresh_token});
      if(error)throw error;
      if(!cancelled&&data.session){setSession(data.session);setMessage('Signed in with Apple successfully.')}
      await Browser.close().catch(()=>undefined);
@@ -167,7 +168,7 @@ function AuthGate({children}:{children:ReactNode}){
    }catch(error){if(!cancelled)setMessage(error instanceof Error?error.message:'Apple sign-in could not be completed. Please try again.')}
   };
   const setup=async()=>{
-   const {data}=await supabase.auth.getSession();
+   const {data}=await client.auth.getSession();
    if(!cancelled){setSession(data.session);setLoading(false)}
    if(Capacitor.isNativePlatform()){
     appUrlListener=await CapacitorApp.addListener('appUrlOpen',event=>{void handleAppUrl(event.url)});
@@ -176,7 +177,7 @@ function AuthGate({children}:{children:ReactNode}){
    }
   };
   void setup().catch(error=>{if(!cancelled){setMessage(error instanceof Error?error.message:'Could not initialise sign-in.');setLoading(false)}});
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,s)=>setSession(s));
+  const {data:{subscription}}=client.auth.onAuthStateChange((_event,s)=>setSession(s));
   return()=>{cancelled=true;subscription.unsubscribe();void appUrlListener?.remove()};
  },[]);
  const submit=async(e:FormEvent)=>{e.preventDefault();if(!supabase)return;setBusy(true);setMessage('');try{const result=mode==='login'?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});if(result.error)throw result.error;setMessage(mode==='signup'?'Check your email to confirm your account.':'Welcome back!')}catch(error){setMessage(error instanceof Error?error.message:'Authentication failed. Please try again.')}finally{setBusy(false)}};
