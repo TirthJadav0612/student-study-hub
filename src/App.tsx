@@ -7,6 +7,9 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import type {ReactNode,FormEvent} from 'react';
 import {supabase} from './lib/supabase';
 import type {Session} from '@supabase/supabase-js';
+import {Capacitor} from '@capacitor/core';
+import {App as CapacitorApp} from '@capacitor/app';
+import {Browser} from '@capacitor/browser';
 import {BookOpen,CalendarDays,ChartNoAxesCombined,Check,ChevronDown,ChevronRight,Clock3,CloudUpload,FileText,Flame,LayoutDashboard,Menu,Moon,MoreHorizontal,Plus,Search,Settings,Sparkles,Sun,Target,Trophy,Upload,X,Zap,Brain,CalendarClock,History,ClipboardCheck,Trash2,Pencil,Download,Info,Mail,Phone,MessageCircle,Wallet} from 'lucide-react';
 type Subject={id:string;name:string;color:string;hours:number;clarity:number;revisions:number;done:number;total:number};
 type PlannerSession={id:string;session_date:string;duration_minutes:number;topic:string|null;notes:string|null;subject_id:string|null;start_time:string|null;is_completed:boolean};
@@ -138,11 +141,60 @@ function AuthGate({children}:{children:ReactNode}){
  const handleAuthPointerMove=(event:React.PointerEvent<HTMLDivElement>)=>{const rect=event.currentTarget.getBoundingClientRect();const x=((event.clientX-rect.left)/rect.width-.5)*2;const y=((event.clientY-rect.top)/rect.height-.5)*2;const el=authBackgroundRef.current;if(el){el.style.setProperty('--pointer-x',x.toFixed(3));el.style.setProperty('--pointer-y',y.toFixed(3));}};
  const handleAuthPointerLeave=()=>{const el=authBackgroundRef.current;if(el){el.style.setProperty('--pointer-x','0');el.style.setProperty('--pointer-y','0');}};
  const [session,setSession]=useState<Session|null>(null),[loading,setLoading]=useState(true),[mode,setMode]=useState<'login'|'signup'>('login'),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
- useEffect(()=>{if(!supabase){setLoading(false);return}supabase.auth.getSession().then(({data})=>{setSession(data.session);setLoading(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,s)=>setSession(s));return()=>subscription.unsubscribe()},[]);
- const submit=async(e:FormEvent)=>{e.preventDefault();if(!supabase)return;setBusy(true);setMessage('');const result=mode==='login'?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password,options:{emailRedirectTo:'https://studyspace-studybase2.vercel.app'}});setMessage(result.error?.message??(mode==='signup'?'Check your email to confirm your account.':'Welcome back!'));setBusy(false)};
+ useEffect(()=>{
+  if(!supabase){setLoading(false);return}
+  let cancelled=false;
+  let appUrlListener:{remove:()=>Promise<void>}|undefined;
+  const handleAppUrl=async(url:string)=>{
+   try{
+    const callback=new URL(url);
+    const code=callback.searchParams.get('code');
+    if(code){
+     const {data,error}=await supabase.auth.exchangeCodeForSession(code);
+     if(error)throw error;
+     if(!cancelled&&data.session){setSession(data.session);setMessage('Signed in with Apple successfully.')}
+     await Browser.close().catch(()=>undefined);
+     return;
+    }
+    const params=new URLSearchParams(callback.hash.replace(/^#/,''));
+    const access_token=params.get('access_token'),refresh_token=params.get('refresh_token');
+    if(access_token&&refresh_token){
+     const {data,error}=await supabase.auth.setSession({access_token,refresh_token});
+     if(error)throw error;
+     if(!cancelled&&data.session){setSession(data.session);setMessage('Signed in with Apple successfully.')}
+     await Browser.close().catch(()=>undefined);
+    }
+   }catch(error){if(!cancelled)setMessage(error instanceof Error?error.message:'Apple sign-in could not be completed. Please try again.')}
+  };
+  const setup=async()=>{
+   const {data}=await supabase.auth.getSession();
+   if(!cancelled){setSession(data.session);setLoading(false)}
+   if(Capacitor.isNativePlatform()){
+    appUrlListener=await CapacitorApp.addListener('appUrlOpen',event=>{void handleAppUrl(event.url)});
+    const launch=await CapacitorApp.getLaunchUrl();
+    if(launch?.url)await handleAppUrl(launch.url);
+   }
+  };
+  void setup().catch(error=>{if(!cancelled){setMessage(error instanceof Error?error.message:'Could not initialise sign-in.');setLoading(false)}});
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,s)=>setSession(s));
+  return()=>{cancelled=true;subscription.unsubscribe();void appUrlListener?.remove()};
+ },[]);
+ const submit=async(e:FormEvent)=>{e.preventDefault();if(!supabase)return;setBusy(true);setMessage('');try{const result=mode==='login'?await supabase.auth.signInWithPassword({email,password}):await supabase.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});if(result.error)throw result.error;setMessage(mode==='signup'?'Check your email to confirm your account.':'Welcome back!')}catch(error){setMessage(error instanceof Error?error.message:'Authentication failed. Please try again.')}finally{setBusy(false)}};
+ const signInWithApple=async()=>{
+  if(!supabase)return;
+  setBusy(true);setMessage('');
+  try{
+   const native=Capacitor.isNativePlatform();
+   const redirectTo=native?'com.tayu.student://auth/callback':window.location.origin+'/';
+   const {data,error}=await supabase.auth.signInWithOAuth({provider:'apple',options:{redirectTo,skipBrowserRedirect:native}});
+   if(error)throw error;
+   if(native&&data.url)await Browser.open({url:data.url});
+  }catch(error){setMessage(error instanceof Error?error.message:'Apple sign-in is unavailable. Check the Apple provider setup and try again.')}
+  finally{setBusy(false)}
+ };
  if(loading)return <div className="auth-screen"><div className="auth-card glass">Preparing your study space…</div></div>;
  if(session)return <>{children}<button className="signout-fab" onClick={()=>supabase?.auth.signOut()}>Sign out</button></>;
- return <div ref={authBackgroundRef} className="auth-screen" onPointerMove={handleAuthPointerMove} onPointerLeave={handleAuthPointerLeave}><div className="auth-watermark" aria-hidden="true"><img src="/tayu-wordmark.svg" alt=""/></div><div className="auth-orb"/><div className="auth-card glass"><div className="auth-kicker">YOUR PERSONAL LEARNING SPACE</div><h1>{mode==='login'?'Welcome back.':'A fresh start.'}</h1><p className="auth-sub">{mode==='login'?'Pick up right where your learning left off.':'Create your free student workspace.'}</p><form onSubmit={submit}><label>Email address</label><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/><label>Password</label><input type="password" required minLength={6} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 6 characters"/><button className="primary auth-submit" disabled={!supabase||busy}>{busy?'Please wait…':mode==='login'?'Log in':'Create account'} <ChevronRight size={16}/></button></form><div className="auth-switch">{mode==='login'?"New to TAYU?":"Already have an account?"} <button onClick={()=>{setMode(mode==='login'?'signup':'login');setMessage('')}}>{mode==='login'?'Create an account':'Log in'}</button></div><a className="android-download-link" href="https://github.com/TirthJadav0612/student-study-hub/releases/download/v1.0.0/app-release.apk">↓ Download TAYU for Android</a>{message&&<p className="auth-message">{message}</p>}{!supabase&&<div className="setup-note"><Sparkles size={16}/><span><b>Authentication setup needed</b><br/>Add your Supabase project URL and anon key as VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your hosting environment. Until then, sign-in is safely disabled.</span></div>}<small className="auth-foot">Your learning journey, all in one calm place.</small></div></div>
+ return <div ref={authBackgroundRef} className="auth-screen" onPointerMove={handleAuthPointerMove} onPointerLeave={handleAuthPointerLeave}><div className="auth-watermark" aria-hidden="true"><img src="/tayu-wordmark.svg" alt=""/></div><div className="auth-orb"/><div className="auth-card glass"><div className="auth-kicker">YOUR PERSONAL LEARNING SPACE</div><h1>{mode==='login'?'Welcome back.':'A fresh start.'}</h1><p className="auth-sub">{mode==='login'?'Pick up right where your learning left off.':'Create your free student workspace.'}</p><button type="button" className="apple-auth-button" disabled={!supabase||busy} onClick={signInWithApple}><span className="apple-auth-mark" aria-hidden="true"></span><span>Continue with Apple</span></button><div className="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div><form onSubmit={submit}><label>Email address</label><input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/><label>Password</label><input type="password" required minLength={6} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 6 characters"/><button className="primary auth-submit" disabled={!supabase||busy}>{busy?'Please wait…':mode==='login'?'Log in':'Create account'} <ChevronRight size={16}/></button></form><div className="auth-switch">{mode==='login'?"New to TAYU?":"Already have an account?"} <button onClick={()=>{setMode(mode==='login'?'signup':'login');setMessage('')}}>{mode==='login'?'Create an account':'Log in'}</button></div><a className="android-download-link" href="https://github.com/TirthJadav0612/student-study-hub/releases/download/v1.0.0/app-release.apk">↓ Download TAYU for Android</a>{message&&<p className="auth-message" role="status">{message}</p>}{!supabase&&<div className="setup-note"><Sparkles size={16}/><span><b>Authentication setup needed</b><br/>Add your Supabase project URL and publishable key as VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in your hosting environment. Until then, sign-in is safely disabled.</span></div>}<small className="auth-foot">Your learning journey, all in one calm place.</small></div></div>
 }
 function dateKey(date:Date){const y=date.getFullYear();const m=String(date.getMonth()+1).padStart(2,'0');const d=String(date.getDate()).padStart(2,'0');return y+'-'+m+'-'+d}
 export default function App(){return <AuthGate><AppInner/></AuthGate>}
