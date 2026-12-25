@@ -4,7 +4,7 @@ import { ArrowLeft, Mail, Phone, ShieldCheck } from 'lucide-react';
 const contactEmail = 'tirthjadav29@gmail.com';
 const contactPhone = '+91 99740 03824';
 const operatorName = 'Tirth Jadav';
-const address = 'Postal correspondence address: not yet published. Please contact support by email.';
+const address = '953, Gayatri Nagar, Opposite Post Office, Shaktinath Road, Bharuch, Gujarat 392001, India';
 const updated = '25 December 2026';
 
 type Page = 'privacy' | 'terms' | 'refunds' | 'contact';
@@ -53,7 +53,7 @@ export default function LegalPages({page}:{page:Page}) {
     <p>For account, technical, privacy, billing or general questions, use the verified contact details below.</p>
     <div className="legal-contact-card"><b>TAYU · Individually operated by {operatorName}</b><span>{address}</span><a href={'mailto:'+contactEmail}><Mail size={16}/>{contactEmail}</a><a href="tel:+919974003824"><Phone size={16}/>{contactPhone}</a></div>
     <h2>Grievance handling</h2><p>Grievance officer: <b>{operatorName}</b> (TAYU operator). Send complaints to the support email above and mark the subject “Grievance”.</p>
-    <p>We aim to acknowledge complaints promptly and handle them fairly. Any legally prescribed response or resolution timeline will apply where relevant. The operator's name is {operatorName}. A complete postal correspondence address has not yet been provided and will be published once a suitable business correspondence address is available.</p>
+    <p>We aim to acknowledge complaints promptly and handle them fairly. Any legally prescribed response or resolution timeline will apply where relevant. The operator's name is {operatorName}. The postal correspondence address is: {address}.</p>
     <h2>Useful pages</h2><div className="legal-links">{link('privacy','Privacy Policy')}{link('terms','Terms & Conditions')}{link('refunds','Refund & Cancellation Policy')}</div>
    </>}
    <nav className="legal-footer">{link('privacy','Privacy')}{link('terms','Terms')}{link('refunds','Refunds')}{link('contact','Contact')}</nav>
