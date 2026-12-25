@@ -3,7 +3,8 @@ import { ArrowLeft, Mail, Phone, ShieldCheck } from 'lucide-react';
 
 const contactEmail = 'tirthjadav29@gmail.com';
 const contactPhone = '+91 99740 03824';
-const address = 'Navrangpura, Ahmedabad, Gujarat, India';
+const operatorName = 'Tirth Jadav';
+const address = 'Postal correspondence address: not yet published. Please contact support by email.';
 const updated = '25 December 2026';
 
 type Page = 'privacy' | 'terms' | 'refunds' | 'contact';
@@ -18,7 +19,7 @@ export default function LegalPages({page}:{page:Page}) {
    <div className="legal-eyebrow"><ShieldCheck size={14}/> TAYU · LEGAL & TRUST</div>
    <h1>{titles[page]}</h1><p className="legal-updated">Last updated: {updated}</p>
    {page==='privacy'&&<>
-    <p>This notice explains how TAYU handles information when you use the TAYU website and Android application. TAYU is an individually operated student productivity and learning service. The public brand is TAYU; the operator's full legal name is to be confirmed before commercial launch.</p>
+    <p>This notice explains how TAYU handles information when you use the TAYU website and Android application. TAYU is an individually operated student productivity and learning service. The public brand is TAYU; the individual operator is Tirth Jadav.</p>
     <h2>1. Information we handle</h2><ul><li><b>Account information:</b> email address and authentication identifiers supplied through email/password or Google sign-in.</li><li><b>Workspace information:</b> subjects, chapters, study plans, revision records, attendance entries, expense entries and workout records that you choose to save.</li><li><b>Content you submit:</b> text extracted from PDFs for AI-generated study notes, question-generation material, and messages you send to support.</li><li><b>Technical information:</b> information needed to operate, secure and troubleshoot the service, which may be processed by our hosting and infrastructure providers.</li></ul>
     <h2>2. Why we use information</h2><p>We use information to create and secure your account, save and display your workspace, provide study and AI features you request, respond to support requests, prevent abuse, maintain service reliability and meet applicable legal obligations. We aim to collect only information needed for these purposes.</p>
     <h2>3. Service providers and external services</h2><p>TAYU uses Supabase for authentication and application data, Vercel for hosting and server-side application functions, and Google Gemini for AI features. When you request AI notes or practice questions, the relevant text you submit is sent to Gemini for processing. Google sign-in is handled by Google. Spotify and YouTube playlist embeds, when used, connect directly to those services and are governed by their own privacy terms. Google Fonts may be loaded from Google's servers. Providers may process technical data under their own terms and privacy notices.</p>
@@ -50,9 +51,9 @@ export default function LegalPages({page}:{page:Page}) {
    </>}
    {page==='contact'&&<>
     <p>For account, technical, privacy, billing or general questions, use the verified contact details below.</p>
-    <div className="legal-contact-card"><b>TAYU · Individually operated</b><span>Operating location: {address}</span><a href={'mailto:'+contactEmail}><Mail size={16}/>{contactEmail}</a><a href="tel:+919974003824"><Phone size={16}/>{contactPhone}</a></div>
-    <h2>Grievance handling</h2><p>Grievance officer: <b>To be designated and confirmed.</b> The name, designation and dedicated contact details will be published here if required for TAYU's activities under applicable law. Until this is completed, send complaints to the support email above and mark the subject “Grievance”.</p>
-    <p>We aim to acknowledge complaints promptly and handle them fairly. Any legally prescribed response or resolution timeline will apply where relevant. The operator's full legal name and complete postal address are still to be confirmed before commercial launch.</p>
+    <div className="legal-contact-card"><b>TAYU · Individually operated by {operatorName}</b><span>{address}</span><a href={'mailto:'+contactEmail}><Mail size={16}/>{contactEmail}</a><a href="tel:+919974003824"><Phone size={16}/>{contactPhone}</a></div>
+    <h2>Grievance handling</h2><p>Grievance officer: <b>{operatorName}</b> (TAYU operator). Send complaints to the support email above and mark the subject “Grievance”.</p>
+    <p>We aim to acknowledge complaints promptly and handle them fairly. Any legally prescribed response or resolution timeline will apply where relevant. The operator's name is {operatorName}. A complete postal correspondence address has not yet been provided and will be published once a suitable business correspondence address is available.</p>
     <h2>Useful pages</h2><div className="legal-links">{link('privacy','Privacy Policy')}{link('terms','Terms & Conditions')}{link('refunds','Refund & Cancellation Policy')}</div>
    </>}
    <nav className="legal-footer">{link('privacy','Privacy')}{link('terms','Terms')}{link('refunds','Refunds')}{link('contact','Contact')}</nav>
